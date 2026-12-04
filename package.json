@@ -1,7 +1,7 @@
 {
   "name": "kris-shedrach-portfolio",
-  "version": "1.0.0",
-  "description": "Kris Shedrach Portfolio OS — Vue 3 + Vite",
+  "version": "2.0.0",
+  "description": "Kris Shedrach — Personal Portfolio (Vue 3 + Vite)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
