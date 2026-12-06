@@ -1,88 +1,61 @@
 <template>
-  <section id="about" class="about-section">
+  <section id="about" class="section">
     <div class="container">
-      <!-- Intro + Experience -->
-      <div class="about-grid">
-        <div class="about-sticky reveal">
-          <p class="eyebrow">About</p>
-          <h2 class="section-title">Design sense meets everyday engineering.</h2>
-          <p class="about-bio">
-            I started out designing flyers and layouts before moving into teaching
-            computer science and building websites and apps full time. That mix
-            still shapes how I work today: keep the visuals calm, keep the flow
-            obvious, and make sure the product works cleanly on real phones and
-            everyday internet connections.
+      <div class="about-intro">
+        <h2 class="section-title reveal">About</h2>
+        <div class="bio reveal" style="--d: 0.08s">
+          <p>
+            I started as a graphic designer in 2018, making flyers, brochures and brand layouts.
+            After that I studied Computer and Robotics Education at UNN, taught computer science
+            at CEDEC International Schools, and moved into building websites and apps full time.
           </p>
-          <div class="about-cta-row">
-            <a
-              :href="contactInfo.cvUrl"
-              :download="contactInfo.cvName"
-              target="_blank"
-              class="cv-pill"
-            >
-              <span>Download Resume</span>
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
-                <path d="M8 2.5v8m0 0L4.8 7.3M8 10.5l3.2-3.2M3 13.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="timeline-list">
-          <article
-            v-for="item in experience"
-            :key="item.organization + item.period"
-            class="timeline-row reveal"
-          >
-            <div class="tl-meta">
-              <span class="tl-period">{{ item.period }}</span>
-              <span class="tl-org">{{ item.organization }}</span>
-            </div>
-            <div class="tl-body">
-              <h3 class="tl-role">{{ item.role }}</h3>
-              <p class="tl-desc">{{ item.desc }}</p>
-              <div class="tl-icons" aria-label="Technologies used">
-                <TechIcon
-                  v-for="icon in item.icons"
-                  :key="icon"
-                  :iconKey="icon"
-                  size="sm"
-                />
-              </div>
-            </div>
-          </article>
+          <p>
+            Today I build websites for organisations, work on my own products under PYTHRON, and
+            teach web design at IFIXDIGITAL Academy. Because of the design background, I usually
+            sketch a layout before I write any code.
+          </p>
+          <a :href="contactInfo.cvUrl" :download="contactInfo.cvName" target="_blank" class="btn btn-outline btn-sm">
+            Download CV
+          </a>
         </div>
       </div>
 
-      <!-- Tools Strip -->
-      <div class="tools-block reveal">
-        <div class="tools-head">
-          <h3>Tools &amp; languages I reach for</h3>
-          <p>The technologies behind the websites and mobile apps in my portfolio.</p>
-        </div>
-        <div class="tools-grid">
-          <div v-for="tool in coreTools" :key="tool" class="tool-tile">
-            <TechIcon :iconKey="tool" size="lg" showLabel />
-          </div>
-        </div>
+      <!-- Experience -->
+      <div class="block">
+        <h3 class="block-title reveal">Experience</h3>
+        <ol class="exp-list">
+          <li v-for="item in experience" :key="item.organization + item.period" class="exp reveal">
+            <p class="exp-period">{{ item.period }}</p>
+            <div class="exp-body">
+              <h4 class="exp-role">{{ item.role }}, <span>{{ item.organization }}</span></h4>
+              <p class="exp-desc">{{ item.desc }}</p>
+              <div class="exp-icons" aria-label="Tools used">
+                <TechIcon v-for="icon in item.icons" :key="icon" :iconKey="icon" size="sm" />
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Tools -->
+      <div class="block">
+        <h3 class="block-title reveal">Tools I use most</h3>
+        <ul class="tools-grid reveal">
+          <li v-for="tool in coreTools" :key="tool">
+            <TechIcon :iconKey="tool" size="md" showLabel />
+          </li>
+        </ul>
       </div>
 
       <!-- Testimonials -->
-      <div class="testimonials-block">
-        <p class="eyebrow reveal">Kind words</p>
-        <div class="testimonials-grid">
-          <figure
-            v-for="t in testimonials"
-            :key="t.author"
-            class="quote-card reveal"
-          >
-            <blockquote class="quote-text">“{{ t.quote }}”</blockquote>
-            <figcaption class="quote-author">
-              <span class="author-badge" aria-hidden="true">{{ t.initials }}</span>
-              <div>
-                <div class="author-name">{{ t.author }}</div>
-                <div class="author-role">{{ t.role }}</div>
-              </div>
+      <div class="block">
+        <h3 class="block-title reveal">What clients say</h3>
+        <div class="quotes">
+          <figure v-for="(t, i) in testimonials" :key="t.author" class="quote reveal" :style="{ '--d': `${i * 0.08}s` }">
+            <blockquote>“{{ t.quote }}”</blockquote>
+            <figcaption>
+              <strong>{{ t.author }}</strong>
+              <span>{{ t.role }}</span>
             </figcaption>
           </figure>
         </div>
@@ -97,247 +70,153 @@ import TechIcon from './TechIcon.vue'
 </script>
 
 <style scoped>
-.about-section {
-  background: var(--bg-white);
-  color: var(--ink-primary);
-  padding: 96px 0 112px;
-}
-
-.about-grid {
+.about-intro {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 48px;
-  padding-bottom: 84px;
-  border-bottom: 1px solid var(--hairline-light);
+  gap: 24px;
 }
 
-.about-sticky .eyebrow {
-  color: var(--blue);
-  margin-bottom: 10px;
-}
-
-.about-sticky .section-title {
+.bio p {
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.55;
+  color: var(--text-2);
+  max-width: 56ch;
   margin-bottom: 18px;
 }
 
-.about-bio {
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--ink-secondary);
-  margin-bottom: 24px;
-  max-width: 48ch;
+.bio p:first-child {
+  color: var(--text);
 }
 
-.cv-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  background: var(--bg-stone);
-  color: var(--ink-primary);
-  font-size: 14px;
-  font-weight: 500;
-  padding: 11px 20px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--hairline-light);
-  transition: background-color 0.18s ease, transform 0.18s ease;
+.bio .btn {
+  margin-top: 8px;
 }
 
-.cv-pill:hover {
-  background: #e9e9ee;
-  transform: translateY(-1px);
+.block {
+  margin-top: 96px;
 }
 
-.timeline-list {
-  display: flex;
-  flex-direction: column;
+.block-title {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
 }
 
-.timeline-row {
+/* Experience */
+.exp-list {
+  list-style: none;
+}
+
+.exp {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
-  padding: 26px 0;
-  border-top: 1px solid var(--hairline-light);
+  gap: 6px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line-soft);
 }
 
-.timeline-row:last-child {
-  border-bottom: 1px solid var(--hairline-light);
+.exp-period {
+  font-size: 15px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
 }
 
-.tl-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.tl-period {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-primary);
-}
-
-.tl-org {
-  font-size: 13px;
-  color: var(--ink-secondary);
-}
-
-.tl-role {
-  font-size: 18px;
+.exp-role {
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.02em;
   margin-bottom: 8px;
 }
 
-.tl-desc {
-  font-size: 15px;
+.exp-role span {
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+.exp-desc {
+  font-size: 16px;
   line-height: 1.6;
-  color: var(--ink-secondary);
+  color: var(--text-2);
+  max-width: 62ch;
   margin-bottom: 14px;
 }
 
-.tl-icons {
+.exp-icons {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* Tools Strip */
-.tools-block {
-  padding: 68px 0;
-  border-bottom: 1px solid var(--hairline-light);
-}
-
-.tools-head {
-  display: flex;
-  flex-direction: column;
   gap: 6px;
-  margin-bottom: 28px;
 }
 
-.tools-head h3 {
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-}
-
-.tools-head p {
-  font-size: 15px;
-  color: var(--ink-secondary);
-}
-
+/* Tools */
 .tools-grid {
+  list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
 }
 
-.tool-tile {
-  background: var(--bg-stone);
-  border: 1px solid var(--hairline-light);
-  border-radius: 14px;
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
+.tools-grid li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-soft);
 }
 
 /* Testimonials */
-.testimonials-block {
-  padding-top: 68px;
-}
-
-.testimonials-block .eyebrow {
-  color: var(--blue);
-  margin-bottom: 20px;
-}
-
-.testimonials-grid {
+.quotes {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 40px;
+  padding-top: 32px;
 }
 
-.quote-card {
-  background: var(--bg-stone);
-  border: 1px solid var(--hairline-light);
-  border-radius: var(--radius-lg);
-  padding: 32px;
+.quote blockquote {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.quote figcaption {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
+  font-size: 15px;
 }
 
-.quote-text {
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--ink-primary);
-  letter-spacing: -0.01em;
+.quote figcaption span {
+  color: var(--text-2);
 }
 
-.quote-author {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.author-badge {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--ink-primary);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.author-name {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink-primary);
-}
-
-.author-role {
-  font-size: 13px;
-  color: var(--ink-secondary);
-}
-
-@media (min-width: 768px) {
-  .timeline-row {
-    grid-template-columns: 200px 1fr;
-    gap: 28px;
-  }
-
-  .testimonials-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-  }
-
-  .quote-card {
-    padding: 36px;
+@media (min-width: 700px) {
+  .tools-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 960px) {
-  .about-grid {
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 64px;
-    align-items: start;
+@media (min-width: 860px) {
+  .about-intro {
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 48px;
   }
 
-  .about-sticky {
-    position: sticky;
-    top: 96px;
+  .exp {
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 48px;
+  }
+
+  .tools-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+
+  .quotes {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
   }
 }
 
 @media (max-width: 640px) {
-  .about-section {
-    padding: 72px 0 84px;
+  .block {
+    margin-top: 72px;
   }
 }
 </style>

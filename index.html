@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#000000" />
-  <title>Kris Shedrach — Web & Mobile App Developer</title>
-  <meta name="description" content="Portfolio of Kris Shedrach, a web and mobile app developer in Lagos building clean websites for organizations and practical apps for everyday use." />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Kris Shedrach | Web and Mobile Developer</title>
+  <meta name="description" content="Kris Shedrach is a web and mobile developer in Lagos, Nigeria. He builds websites for organisations and makes apps for shops, students and everyday use." />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Kris Shedrach — Web & Mobile App Developer" />
+  <meta property="og:title" content="Kris Shedrach | Web and Mobile Developer" />
   <meta property="og:description" content="Clean websites for organizations and practical apps for everyday businesses, students, and creators." />
   <meta property="og:url" content="https://krisshedrach.dev" />
   <meta property="og:site_name" content="Kris Shedrach" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Kris Shedrach — Web & Mobile App Developer" />
+  <meta name="twitter:title" content="Kris Shedrach | Web and Mobile Developer" />
   <meta name="twitter:description" content="Clean websites for organizations and practical apps for everyday businesses, students, and creators." />
   <meta name="twitter:creator" content="@krisshedrach" />
 
@@ -38,7 +38,8 @@
       "https://linkedin.com/in/krisshedrach",
       "https://twitter.com/krisshedrach"
     ],
-    "knowsAbout": ["React", "Next.js", "React Native", "Node.js", "TypeScript", "Vue", "PostgreSQL", "Python"],
+    "knowsAbout": ["React", "Next.js", "React Native", "Node.js", "Express.js", "TypeScript", "Vue", "PostgreSQL", "Python", "Motion", "Solidity"],
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Nigeria, Nsukka" },
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Lagos",
@@ -50,7 +51,20 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mr+Dafoe&display=swap" rel="stylesheet" />
+
+  <!-- Apply the saved theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        // Light by default; dark only if the visitor chose it with the toggle
+        var theme = localStorage.getItem('ks-theme') === 'dark' ? 'dark' : 'light'
+        document.documentElement.setAttribute('data-theme', theme)
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light')
+      }
+    })()
+  </script>
 </head>
 <body>
   <div id="app"></div>

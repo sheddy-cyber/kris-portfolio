@@ -1,251 +1,111 @@
 <template>
-  <section id="work" class="works-section">
+  <section id="work" class="section works-section">
     <div class="container">
-      <div class="works-head reveal">
-        <div class="works-head-copy">
-          <p class="eyebrow">Selected Work</p>
-          <h2 class="section-title">Built for clients and<br />everyday users.</h2>
-        </div>
-
-        <div class="segmented" role="tablist" aria-label="Filter projects by category">
-          <button
-            v-for="tab in tabs"
-            :key="tab.value"
-            type="button"
-            role="tab"
-            :aria-selected="activeTab === tab.value"
-            class="seg-btn"
-            :class="{ active: activeTab === tab.value }"
-            @click="activeTab = tab.value"
-          >
-            <span>{{ tab.label }}</span>
-            <span class="seg-count">{{ tab.count }}</span>
-          </button>
-        </div>
+      <div class="section-head reveal">
+        <h2 class="section-title">Work</h2>
+        <p class="section-lead">
+          {{ clientProjects.length }} websites built for clients and {{ personalProjects.length }} products of my own.
+          Open any project to see how it was built.
+        </p>
       </div>
 
-      <!-- CLIENT WORK -->
-      <div v-if="activeTab === 'all' || activeTab === 'client'" class="work-group">
-        <div class="group-header reveal">
-          <div>
-            <h3 class="group-title">Client Work</h3>
-            <p class="group-sub">Websites designed and launched for organizations, schools, and local businesses.</p>
-          </div>
-          <span class="group-pill">3 projects</span>
-        </div>
+      <div class="work-layout">
+        <!-- Project rows -->
+        <div class="work-list">
+          <template v-for="(project, i) in projects" :key="project.id">
+            <p v-if="i === 0 || projects[i - 1].category !== project.category" class="group-label">
+              {{ project.category === 'client' ? 'Client work' : 'Personal projects' }}
+            </p>
 
-        <div class="client-layout">
-          <!-- Featured Client Card (RUGAN) -->
-          <article
-            v-if="featuredClient"
-            class="project-card client-featured reveal"
-            tabindex="0"
-            role="button"
-            :aria-label="`Open case study for ${featuredClient.name}`"
-            @click="$emit('select-project', featuredClient)"
-            @keydown.enter="$emit('select-project', featuredClient)"
-          >
-            <div class="card-content">
-              <div class="card-meta">
-                <span>{{ featuredClient.roleLabel }}</span>
-                <span aria-hidden="true">·</span>
-                <span>{{ featuredClient.year }}</span>
-              </div>
-              <h4 class="card-title featured-title">{{ featuredClient.name }}</h4>
-              <p class="card-summary">{{ featuredClient.summary }}</p>
-
-              <div class="card-tech" aria-label="Technologies used" @click.stop>
-                <TechIcon
-                  v-for="icon in featuredClient.techIcons"
-                  :key="icon"
-                  :iconKey="icon"
-                  size="md"
-                />
-              </div>
-
-              <div class="card-actions">
-                <span class="action-primary">
-                  Read case study
-                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
-                    <path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-                <a
-                  :href="featuredClient.liveUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="action-ext"
-                  @click.stop
-                >
-                  Visit site
-                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
-                    <path d="M5 11L11 5M11 5H6M11 5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-
-            <div class="card-visual featured-visual">
-              <div class="browser-frame">
-                <div class="browser-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <img
-                  :src="featuredClient.thumbnail"
-                  :alt="featuredClient.fullName"
-                />
-              </div>
-            </div>
-          </article>
-
-          <!-- Remaining 2 Client Cards -->
-          <div class="client-pair">
             <article
-              v-for="project in otherClients"
-              :key="project.id"
-              class="project-card client-card reveal"
-              tabindex="0"
-              role="button"
-              :aria-label="`Open case study for ${project.name}`"
-              @click="$emit('select-project', project)"
-              @keydown.enter="$emit('select-project', project)"
+              :id="`project-${project.id}`"
+              :ref="(el) => (itemEls[i] = el)"
+              class="work-item"
+              :class="{ active: activeIndex === i }"
             >
-              <div class="card-visual">
-                <div class="browser-frame">
-                  <div class="browser-dots" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <img
-                    :src="project.thumbnail"
-                    :alt="project.fullName"
-                  />
-                </div>
-              </div>
+              <button
+                type="button"
+                class="item-shot"
+                :aria-label="`Open case study for ${project.name}`"
+                @click="$emit('select-project', project)"
+              >
+                <span class="frame">
+                  <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <img :src="project.thumbnail" :alt="`${project.name} screenshot`" loading="lazy" />
+                </span>
+              </button>
 
-              <div class="card-content">
-                <div class="card-meta">
-                  <span>{{ project.roleLabel }}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{{ project.year }}</span>
-                </div>
-                <h4 class="card-title">{{ project.name }}</h4>
-                <p class="card-summary">{{ project.summary }}</p>
-
-                <div class="card-tech" aria-label="Technologies used" @click.stop>
-                  <TechIcon
-                    v-for="icon in project.techIcons"
-                    :key="icon"
-                    :iconKey="icon"
-                    size="sm"
-                  />
-                </div>
-
-                <div class="card-actions">
-                  <span class="action-primary">
-                    Read case study
-                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
-                      <path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </span>
-                  <a
-                    :href="project.liveUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="action-ext"
-                    @click.stop
-                  >
-                    Visit site
-                    <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
-                      <path d="M5 11L11 5M11 5H6M11 5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-
-      <!-- PERSONAL PROJECTS -->
-      <div
-        v-if="activeTab === 'all' || activeTab === 'personal'"
-        class="work-group"
-        :class="{ 'group-spaced': activeTab === 'all' }"
-      >
-        <div class="group-header reveal">
-          <div>
-            <h3 class="group-title">Personal Projects</h3>
-            <p class="group-sub">Products I built from scratch to solve everyday problems in shops, classrooms, and daily life.</p>
-          </div>
-          <span class="group-pill">5 projects</span>
-        </div>
-
-        <div class="personal-bento">
-          <article
-            v-for="(project, index) in personalProjects"
-            :key="project.id"
-            class="project-card personal-card reveal"
-            :class="index < 2 ? 'bento-wide' : 'bento-compact'"
-            tabindex="0"
-            role="button"
-            :aria-label="`Open case study for ${project.name}`"
-            @click="$emit('select-project', project)"
-            @keydown.enter="$emit('select-project', project)"
-          >
-            <div class="card-visual">
-              <div class="browser-frame">
-                <div class="browser-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <img
-                  :src="project.thumbnail"
-                  :alt="project.fullName"
-                />
-              </div>
-            </div>
-
-            <div class="card-content">
-              <div class="card-meta">
+              <p class="item-meta">
                 <span>{{ project.roleLabel }}</span>
                 <span aria-hidden="true">·</span>
-                <span>{{ project.type === 'mobile' ? 'Mobile' : 'Web' }}</span>
+                <span>{{ project.type === 'mobile' ? 'Mobile app' : 'Website' }}</span>
                 <span aria-hidden="true">·</span>
                 <span>{{ project.year }}</span>
-              </div>
-              <h4 class="card-title">{{ project.name }}</h4>
-              <p class="card-summary">{{ project.summary }}</p>
+              </p>
+              <h3 class="item-title">
+                <button type="button" @click="$emit('select-project', project)">{{ project.name }}</button>
+              </h3>
+              <p class="item-summary">{{ project.summary }}</p>
 
-              <div class="card-tech" aria-label="Technologies used" @click.stop>
-                <TechIcon
-                  v-for="icon in project.techIcons"
-                  :key="icon"
-                  :iconKey="icon"
-                  size="sm"
-                />
+              <div class="item-tech" aria-label="Built with">
+                <TechIcon v-for="icon in project.techIcons" :key="icon" :iconKey="icon" size="sm" />
               </div>
 
-              <div class="card-actions">
-                <span class="action-primary">
+              <div class="item-actions">
+                <button type="button" class="btn btn-dark btn-sm" @click="$emit('select-project', project)">
                   Read case study
-                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
-                    <path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
+                </button>
                 <a
+                  v-if="project.liveUrl"
                   :href="project.liveUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="action-ext"
-                  @click.stop
+                  class="text-link"
                 >
-                  {{ project.type === 'mobile' ? 'View app' : 'Visit site' }}
-                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
-                    <path d="M5 11L11 5M11 5H6M11 5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  {{ project.type === 'mobile' ? 'See the app' : 'Visit site' }}
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+                    <path d="M5 11L11 5M11 5H6M11 5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                 </a>
               </div>
+            </article>
+          </template>
+        </div>
+
+        <!-- Pinned preview (desktop only; rows carry their own image on smaller screens) -->
+        <div class="work-stage" aria-hidden="true">
+          <div class="stage-inner">
+            <button type="button" class="stage-frame" tabindex="-1" @click="$emit('select-project', projects[activeIndex])">
+              <span class="stage-bar">
+                <i></i><i></i><i></i>
+                <span class="stage-url">{{ prettyUrl(projects[activeIndex].liveUrl) }}</span>
+              </span>
+              <span class="stage-screen">
+                <img
+                  v-for="(project, i) in projects"
+                  :key="project.id"
+                  :src="project.thumbnail"
+                  alt=""
+                  :class="i < activeIndex ? 'above' : i > activeIndex ? 'below' : 'current'"
+                />
+              </span>
+            </button>
+
+            <div class="stage-caption">
+              <span class="stage-name">{{ projects[activeIndex].name }}</span>
+              <div class="stage-ticks">
+                <button
+                  v-for="(project, i) in projects"
+                  :key="project.id"
+                  type="button"
+                  tabindex="-1"
+                  :class="{ on: i === activeIndex }"
+                  :title="project.name"
+                  @click="goTo(i)"
+                ></button>
+              </div>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </div>
@@ -253,358 +113,335 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
-import { clientProjects, personalProjects, projects } from '../data/projects'
+import { ref, onMounted, onUnmounted } from 'vue'
+import { projects, clientProjects, personalProjects } from '../data/projects'
+import { scrollToTarget } from '../composables/useLenis'
 import TechIcon from './TechIcon.vue'
 
 defineEmits(['select-project'])
 
-const activeTab = ref('all')
+const activeIndex = ref(0)
+const itemEls = ref([])
 
-const tabs = [
-  { label: 'All', value: 'all', count: projects.length },
-  { label: 'Client Work', value: 'client', count: clientProjects.length },
-  { label: 'Personal', value: 'personal', count: personalProjects.length },
-]
+function prettyUrl(url = '') {
+  return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+}
 
-const featuredClient = computed(() => clientProjects[0] || null)
-const otherClients = computed(() => clientProjects.slice(1))
+function goTo(i) {
+  const el = itemEls.value[i]
+  if (!el) return
+  const y = el.getBoundingClientRect().top + window.scrollY - (window.innerHeight - el.offsetHeight) / 2
+  scrollToTarget(Math.max(0, Math.round(y)))
+}
+
+// The active project is the row closest to the middle of the viewport
+let raf = null
+function update() {
+  raf = null
+  const mid = window.innerHeight / 2
+  let best = 0
+  let bestDist = Infinity
+  itemEls.value.forEach((el, i) => {
+    if (!el) return
+    const r = el.getBoundingClientRect()
+    const d = Math.abs(r.top + r.height / 2 - mid)
+    if (d < bestDist) {
+      bestDist = d
+      best = i
+    }
+  })
+  activeIndex.value = best
+}
+
+function onScroll() {
+  if (!raf) raf = requestAnimationFrame(update)
+}
+
+onMounted(() => {
+  update()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onScroll)
+  if (raf) cancelAnimationFrame(raf)
+})
 </script>
 
 <style scoped>
-.works-section {
-  background: var(--bg-white);
-  color: var(--ink-primary);
-  padding: 96px 0 112px;
+.work-layout {
+  display: grid;
+  grid-template-columns: 1fr;
 }
 
-.works-head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 56px;
+.group-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
 }
 
-.works-head-copy .eyebrow {
-  margin-bottom: 10px;
-  color: var(--blue);
+.group-label:not(:first-child) {
+  margin-top: 64px;
 }
 
-.segmented {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: var(--bg-stone);
-  padding: 5px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--hairline-light);
+/* ---------- Rows ---------- */
+.work-item {
+  padding: 32px 0 48px;
+  border-bottom: 1px solid var(--line-soft);
 }
 
-.seg-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
+.work-item:last-child {
+  border-bottom: none;
+}
+
+.item-shot {
+  display: block;
+  width: 100%;
+  padding: 0;
   border: none;
-  background: transparent;
-  color: var(--ink-secondary);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  padding: 8px 16px;
-  border-radius: var(--radius-pill);
+  background: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 24px;
 }
 
-.seg-btn:hover {
-  color: var(--ink-primary);
+.frame {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
 }
 
-.seg-btn.active {
-  background: #ffffff;
-  color: var(--ink-primary);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-.seg-count {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink-tertiary);
-}
-
-.seg-btn.active .seg-count {
-  color: var(--blue);
-}
-
-.group-spaced {
-  margin-top: 84px;
-}
-
-.group-header {
+.frame-bar {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 20px;
-  margin-bottom: 28px;
-  border-bottom: 1px solid var(--hairline-light);
+  gap: 5px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line-soft);
 }
 
-.group-title {
-  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
-  font-weight: 600;
-  letter-spacing: -0.028em;
-  line-height: 1.15;
+.frame-bar i,
+.stage-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--surface-3);
+}
+
+.frame img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-2);
   margin-bottom: 6px;
 }
 
-.group-sub {
-  font-size: 15px;
-  color: var(--ink-secondary);
-  letter-spacing: -0.01em;
-}
-
-.group-pill {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  background: var(--bg-stone);
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  white-space: nowrap;
-}
-
-/* Shared Card Styles */
-.project-card {
-  background: var(--bg-stone);
-  border: 1px solid var(--hairline-light);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  cursor: pointer;
-  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.25s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-card-hover);
-  border-color: var(--hairline-light-strong);
-}
-
-.browser-frame {
-  background: #ffffff;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.07);
-}
-
-.browser-dots {
-  height: 22px;
-  padding: 0 10px;
-  background: #fafafa;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.browser-dots span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #d8d8dd;
-}
-
-.browser-frame img {
-  width: 100%;
-  aspect-ratio: 2.14 / 1;
-  object-fit: cover;
-  object-position: top center;
-  transition: transform 0.5s var(--ease-out);
-}
-
-.project-card:hover .browser-frame img {
-  transform: scale(1.025);
-}
-
-.card-content {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  margin-bottom: 8px;
-}
-
-.card-title {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
-  font-size: 22px;
+.item-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.18;
-  color: var(--ink-primary);
-  margin-bottom: 10px;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin-bottom: 12px;
 }
 
-.featured-title {
-  font-size: clamp(1.625rem, 2.8vw, 2.125rem);
+.item-title button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
 }
 
-.card-summary {
-  font-size: 15px;
-  line-height: 1.58;
-  color: var(--ink-secondary);
-  margin-bottom: 26px;
+.item-title button:hover {
+  color: var(--accent);
 }
 
-.card-tech {
+.item-summary {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-2);
+  max-width: 48ch;
+  margin-bottom: 20px;
+}
+
+.item-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.item-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding-bottom: 20px;
+  gap: 20px;
 }
 
-.card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid var(--hairline-light);
+.work-stage {
+  display: none;
 }
 
-.action-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--blue);
-}
-
-.action-primary svg {
-  transition: transform 0.2s ease;
-}
-
-.project-card:hover .action-primary svg {
-  transform: translateX(3px);
-}
-
-.action-ext {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  text-decoration: none;
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid var(--hairline-light);
-  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
-}
-
-.action-ext:hover {
-  color: var(--ink-primary);
-  border-color: var(--hairline-light-strong);
-  background: #ffffff;
-}
-
-/* Client Work Layouts */
-.client-layout {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.client-featured {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
-}
-
-.client-pair {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-}
-
-/* Personal Bento Grid */
-.personal-bento {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-}
-
-@media (min-width: 768px) {
-  .works-head {
-    flex-direction: row;
-    align-items: flex-end;
-  }
-
-  .project-card {
-    padding: 28px;
-  }
-
-  .client-pair {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .personal-bento {
-    grid-template-columns: repeat(6, 1fr);
-  }
-
-  .bento-wide {
-    grid-column: span 3;
-  }
-
-  .bento-compact {
-    grid-column: span 3;
-  }
-}
-
+/* ---------- Desktop: rows on the left, pinned screen on the right ---------- */
 @media (min-width: 960px) {
-  .client-featured {
-    grid-template-columns: 0.95fr 1.15fr;
-    align-items: center;
-    padding: 36px;
-    gap: 40px;
+  .work-layout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 64px;
   }
 
-  .bento-wide {
-    grid-column: span 3;
-  }
-
-  .bento-compact {
-    grid-column: span 2;
-  }
-}
-
-@media (max-width: 640px) {
-  .works-section {
-    padding: 72px 0 84px;
-  }
-
-  .group-header {
+  .work-item {
+    min-height: 62vh;
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 0;
+    border-bottom: none;
+    opacity: 0.3;
+    transition: opacity 0.5s ease;
+  }
+
+  .work-item.active,
+  .work-item:hover,
+  .work-item:focus-within {
+    opacity: 1;
+  }
+
+  .item-shot {
+    display: none;
+  }
+
+  .group-label:not(:first-child) {
+    margin-top: 24px;
+  }
+
+  .work-stage {
+    display: block;
+    position: relative;
+  }
+
+  .stage-inner {
+    --stage-h: 470px;
+    position: sticky;
+    top: max(calc(var(--nav-h) + 16px), calc(var(--nav-h) + (100vh - var(--nav-h) - var(--stage-h)) / 2));
+  }
+
+  .stage-frame {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--surface-2);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+  }
+
+  .stage-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .stage-url {
+    flex: 1;
+    margin-right: 32px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stage-screen {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--surface-3);
+  }
+
+  .stage-screen img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+    transition: clip-path 0.8s var(--ease-out), transform 1s var(--ease-out);
+  }
+
+  .stage-screen img.current {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+    z-index: 2;
+  }
+
+  .stage-screen img.below {
+    clip-path: inset(100% 0 0 0);
+    transform: scale(1.05);
+    z-index: 1;
+  }
+
+  .stage-screen img.above {
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.05);
+    z-index: 1;
+  }
+
+  .stage-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .stage-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-2);
+  }
+
+  .stage-ticks {
+    display: flex;
+    gap: 6px;
+  }
+
+  .stage-ticks button {
+    width: 18px;
+    height: 4px;
+    padding: 0;
+    border: none;
+    border-radius: 2px;
+    background: var(--surface-3);
+    cursor: pointer;
+    transition: background-color 0.3s ease, width 0.4s var(--ease-out);
+  }
+
+  .stage-ticks button.on {
+    width: 36px;
+    background: var(--text);
   }
 }
 </style>

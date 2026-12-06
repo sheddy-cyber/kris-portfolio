@@ -1,57 +1,82 @@
-/* ==========================================================================
-   Kris Shedrach — Editorial Design System
-   Clean, bold contrast between Studio White, Stone Gray, and Pure Black
-   ========================================================================== */
+/* Kris Shedrach portfolio: base styles and theme tokens.
+   Themes are switched with [data-theme] on <html>. */
 
 :root {
-  /* Light surfaces */
-  --bg-white: #ffffff;
-  --bg-stone: #f5f5f7;
-  --bg-stone-alt: #fbfbfd;
-
-  /* Dark surfaces */
-  --bg-black: #000000;
-  --bg-ink: #111113;
-  --bg-ink-elevated: #1c1c1e;
-
-  /* Text inks */
-  --ink-primary: #1d1d1f;
-  --ink-secondary: #6e6e73;
-  --ink-tertiary: #86868b;
-
-  --ink-on-dark: #f5f5f7;
-  --ink-on-dark-muted: #a1a1a6;
-  --ink-on-dark-dim: #6e6e73;
-
-  /* Accent */
-  --blue: #0071e3;
-  --blue-hover: #0077ed;
-  --blue-dark: #2997ff;
-  --green: #1d8f4e;
-  --green-dark: #30d158;
-
-  /* Hairlines & Radii */
-  --hairline-light: rgba(0, 0, 0, 0.08);
-  --hairline-light-strong: rgba(0, 0, 0, 0.14);
-  --hairline-dark: rgba(255, 255, 255, 0.12);
-  --hairline-dark-strong: rgba(255, 255, 255, 0.22);
-
   --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 26px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
   --radius-pill: 9999px;
 
-  /* Shadows */
-  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.04);
-  --shadow-card-hover: 0 12px 36px rgba(0, 0, 0, 0.09), 0 2px 10px rgba(0, 0, 0, 0.04);
-  --shadow-device: 0 14px 40px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --max-w: 1180px;
+  --nav-h: 60px;
 
-  /* Layout */
-  --max-w: 1120px;
-  --nav-h: 56px;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --font-sign: 'Mr Dafoe', 'Brush Script MT', cursive;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  /* Transitions */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-alt: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #f5f5f7;
+  --surface-3: #e8e8ed;
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #86868b;
+  --line: #d2d2d7;
+  --line-soft: #e8e8ed;
+  --accent: #0066cc;
+  --accent-hover: #0077ed;
+  --invert-bg: #1d1d1f;
+  --invert-text: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.8);
+  --overlay: rgba(0, 0, 0, 0.4);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.08);
+  --success: #1d8f4e;
+  --danger: #d70015;
+
+  --tone-0: #f4ece4;
+  --tone-1: #dccbbb;
+  --tone-2: #ae9482;
+  --tone-3: #745d50;
+  --tone-4: #3b302b;
+  --tone-5: #141110;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-alt: #101012;
+  --surface: #161618;
+  --surface-2: #1d1d1f;
+  --surface-3: #2c2c2e;
+  --text: #f5f5f7;
+  --text-2: #a1a1a6;
+  --text-3: #6e6e73;
+  --line: #3a3a3c;
+  --line-soft: #2c2c2e;
+  --accent: #2997ff;
+  --accent-hover: #47a7ff;
+  --invert-bg: #f5f5f7;
+  --invert-text: #000000;
+  --nav-bg: rgba(22, 22, 24, 0.78);
+  --overlay: rgba(0, 0, 0, 0.6);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.5), 0 12px 32px rgba(0, 0, 0, 0.5);
+  --success: #30d158;
+  --danger: #ff453a;
+
+  --tone-0: #ebe1d7;
+  --tone-1: #cbb8a7;
+  --tone-2: #977d6b;
+  --tone-3: #614d42;
+  --tone-4: #2d2421;
+  --tone-5: #0c0a09;
 }
 
 *,
@@ -63,23 +88,30 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 72px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  scroll-padding-top: var(--nav-h);
+  background: var(--bg);
 }
 
 body {
-  background-color: var(--bg-black);
-  color: var(--ink-primary);
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
-  font-size: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 17px;
   line-height: 1.5;
-  overflow-x: hidden;
+  letter-spacing: -0.01em;
+  overflow-x: clip;
 }
 
-img {
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+img,
+svg {
   display: block;
   max-width: 100%;
 }
@@ -88,7 +120,8 @@ button,
 input,
 select,
 textarea {
-  font-family: inherit;
+  font: inherit;
+  letter-spacing: inherit;
 }
 
 a {
@@ -96,16 +129,15 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* Shared container */
 .container {
   width: 100%;
   max-width: var(--max-w);
   margin-inline: auto;
-  padding-inline: 24px;
+  padding-inline: 20px;
 }
 
 @media (min-width: 768px) {
@@ -114,48 +146,167 @@ a {
   }
 }
 
-/* Editorial typography utilities */
-.eyebrow {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--ink-secondary);
+/* Sections */
+.section {
+  padding: 112px 0;
+}
+
+.section.alt {
+  background: var(--bg-alt);
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 72px 0;
+  }
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 56px;
+  max-width: 680px;
 }
 
 .section-title {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
-  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
   font-weight: 600;
   letter-spacing: -0.035em;
-  line-height: 1.07;
+  line-height: 1.05;
 }
 
 .section-lead {
-  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-  line-height: 1.5;
-  font-weight: 400;
-  letter-spacing: -0.012em;
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  line-height: 1.55;
+  color: var(--text-2);
+  max-width: 58ch;
 }
 
-/* Scroll reveal utility */
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-dark {
+  background: var(--invert-bg);
+  color: var(--invert-text);
+}
+
+.btn-dark:hover {
+  opacity: 0.86;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.btn-outline:hover {
+  border-color: var(--text-2);
+}
+
+.btn-sm {
+  height: 38px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Scroll reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out) var(--d, 0s), transform 0.8s var(--ease-out) var(--d, 0s);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Theme switch uses a View Transition; keep the default cross-fade off */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
+
   .reveal {
     opacity: 1;
     transform: none;
-    transition: none;
   }
 }

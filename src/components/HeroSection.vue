@@ -1,251 +1,165 @@
 <template>
-  <section id="top" class="hero" data-nav-surface="dark">
+  <section id="top" ref="heroRef" class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="hero-eyebrow">Kris Shedrach · Lagos, Nigeria</p>
-        <h1 class="hero-title">
-          Websites &amp; apps<br />
-          built for real life.
-        </h1>
-        <p class="hero-lead">
-          I build clean, dependable websites for organizations and design my own
-          apps for small businesses, students, and everyday users.
+        <p class="hero-kicker fade" style="--d: 0.05s">Kris Shedrach, Lagos</p>
+        <h1 class="hero-title fade" style="--d: 0.12s">Web and mobile developer.</h1>
+        <p class="hero-lead fade" style="--d: 0.22s">
+          I build websites for nonprofits, schools, churches and small businesses,
+          and I make my own apps for shop owners, students and everyday use.
+          I also teach web design at IFIXDIGITAL Academy.
         </p>
-
-        <div class="hero-actions">
-          <a href="#work" class="btn-primary">See my work</a>
-          <a href="#contact" class="btn-link">
-            <span>Start a project</span>
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
-              <path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
-          <a :href="contactInfo.cvUrl" :download="contactInfo.cvName" target="_blank" class="btn-link muted">
-            <span>Download CV</span>
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+        <div class="hero-actions fade" style="--d: 0.32s">
+          <a href="#work" class="btn btn-primary">View my work</a>
+          <button type="button" class="btn btn-outline" @click="openContact()">Get in touch</button>
+          <a :href="contactInfo.cvUrl" :download="contactInfo.cvName" target="_blank" class="text-link">
+            Download CV
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
               <path d="M8 2.5v8m0 0L4.8 7.3M8 10.5l3.2-3.2M3 13.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </a>
         </div>
-
-        <div class="hero-proof">
-          <span class="proof-label">Recent client sites</span>
-          <div class="proof-names">
-            <a href="#work">RUGAN</a>
-            <span aria-hidden="true">·</span>
-            <a href="#work">Hero Link Systems</a>
-            <span aria-hidden="true">·</span>
-            <a href="#work">Kyrios Family Church</a>
-          </div>
-        </div>
       </div>
 
-      <div class="hero-portrait-wrap">
-        <div class="portrait-stage">
-          <img
-            src="/kris-avatar.jpg"
-            alt="Portrait of Kris Shedrach"
-            class="hero-portrait"
-          />
-          <div class="portrait-fade" aria-hidden="true"></div>
+      <figure class="hero-portrait fade" style="--d: 0.2s">
+        <div class="portrait-frame">
+          <div class="portrait-svg" role="img" aria-label="Illustrated portrait of Kris Shedrach" v-html="portraitSvg"></div>
         </div>
-      </div>
+      </figure>
     </div>
   </section>
 </template>
 
 <script setup>
+import { ref, onMounted, onUnmounted } from 'vue'
+import { scroll } from 'motion'
+import portraitSvg from '../assets/kris-portrait.svg?raw'
 import { contactInfo } from '../data/portfolio'
+import { openContact } from '../composables/useContact'
+
+const heroRef = ref(null)
+let stop = null
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  stop = scroll((p) => heroRef.value?.style.setProperty('--p', p.toFixed(4)), {
+    target: heroRef.value,
+    offset: ['start start', 'end start'],
+  })
+})
+
+onUnmounted(() => stop?.())
 </script>
 
 <style scoped>
 .hero {
-  background: var(--bg-black);
-  color: var(--ink-on-dark);
-  padding-top: calc(var(--nav-h) + 28px);
-  padding-bottom: 0;
-  overflow: hidden;
-  position: relative;
+  --p: 0;
+  padding: calc(var(--nav-h) + 72px) 0 96px;
+  border-bottom: 1px solid var(--line-soft);
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  align-items: end;
-  gap: 24px;
+  gap: 48px;
+  align-items: center;
 }
 
-.hero-copy {
-  padding-bottom: 4px;
+.fade {
+  animation: fadeUp 0.9s var(--ease-out) both;
+  animation-delay: var(--d, 0s);
 }
 
-.hero-eyebrow {
-  font-size: 14px;
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.hero-kicker {
+  font-size: 17px;
   font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--ink-on-dark-muted);
-  margin-bottom: 14px;
+  color: var(--text-2);
+  margin-bottom: 12px;
 }
 
 .hero-title {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
-  font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6.4vw, 5.25rem);
   font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.03;
-  color: #ffffff;
-  margin-bottom: 18px;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  margin-bottom: 24px;
+  max-width: 11ch;
 }
 
 .hero-lead {
-  font-size: clamp(1.0625rem, 1.7vw, 1.3125rem);
-  line-height: 1.5;
-  color: var(--ink-on-dark-muted);
-  max-width: 48ch;
-  letter-spacing: -0.014em;
-  margin-bottom: 28px;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--text-2);
+  max-width: 44ch;
+  margin-bottom: 32px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 24px;
-  margin-bottom: 32px;
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  background: var(--blue);
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  padding: 13px 26px;
-  border-radius: var(--radius-pill);
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.btn-primary:hover {
-  background: var(--blue-hover);
-  transform: translateY(-1px);
-}
-
-.btn-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--blue-dark);
-  transition: opacity 0.18s ease, transform 0.18s ease;
-}
-
-.btn-link svg {
-  transition: transform 0.18s ease;
-}
-
-.btn-link:hover svg {
-  transform: translateX(2px);
-}
-
-.btn-link.muted {
-  color: var(--ink-on-dark-muted);
-}
-
-.btn-link.muted:hover {
-  color: #ffffff;
-}
-
-.hero-proof {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-top: 24px;
-  border-top: 1px solid var(--hairline-dark);
-}
-
-.proof-label {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--ink-on-dark-dim);
-}
-
-.proof-names {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink-on-dark-muted);
-}
-
-.proof-names a {
-  text-decoration: none;
-  transition: color 0.18s ease;
-}
-
-.proof-names a:hover {
-  color: #ffffff;
-}
-
-.hero-portrait-wrap {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-}
-
-.portrait-stage {
-  position: relative;
-  width: 100%;
-  max-width: 300px;
-  background: #000000;
+  gap: 12px 16px;
 }
 
 .hero-portrait {
   width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-  object-position: top center;
+  max-width: 440px;
+  margin-inline: auto;
 }
 
-.portrait-fade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to top, #000000 0%, rgba(0, 0, 0, 0.55) 14%, transparent 36%),
-    linear-gradient(to right, #000000 0%, transparent 10%, transparent 90%, #000000 100%);
-  pointer-events: none;
+.portrait-frame {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  background: var(--bg-alt);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
 }
+
+.portrait-svg {
+  width: 100%;
+  transform: translateY(calc(6% + var(--p) * 8%)) scale(1.04);
+  transform-origin: 50% 100%;
+}
+
+.portrait-svg :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+.portrait-svg :deep(.tone-0) { fill: var(--tone-0); }
+.portrait-svg :deep(.tone-1) { fill: var(--tone-1); }
+.portrait-svg :deep(.tone-2) { fill: var(--tone-2); }
+.portrait-svg :deep(.tone-3) { fill: var(--tone-3); }
+.portrait-svg :deep(.tone-4) { fill: var(--tone-4); }
+.portrait-svg :deep(.tone-5) { fill: var(--tone-5); }
 
 @media (min-width: 900px) {
   .hero {
-    padding-top: calc(var(--nav-h) + 64px);
-  }
-
-  .hero-actions {
-    margin-bottom: 44px;
+    padding: calc(var(--nav-h) + 96px) 0 112px;
   }
 
   .hero-grid {
-    grid-template-columns: 1.25fr 0.9fr;
-    gap: 48px;
-    align-items: end;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 64px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: calc(var(--nav-h) + 40px) 0 72px;
   }
 
-  .hero-copy {
-    padding-bottom: 84px;
-  }
-
-  .portrait-stage {
-    max-width: 440px;
+  .hero-portrait {
+    max-width: 300px;
   }
 }
 </style>

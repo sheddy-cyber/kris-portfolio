@@ -1,5 +1,5 @@
 /**
- * Portfolio Works — Categorized into Client Work and Personal Projects.
+ * Portfolio projects, categorized into Client Work and Personal Projects.
  * Preserves current thumbnails and detailed case study information.
  */
 
@@ -14,10 +14,9 @@ export const projects = [
     fullName: 'RUGAN NGO Platform',
     thumbnail: '/projects/rugan.png',
     liveUrl: 'https://www.rugan.org/',
-    githubUrl: 'https://github.com/rugan-nigeria/rugan',
     year: '2026',
     summary:
-      'Official website and donation platform for The Rural Girl Child Advancement Network, making it easy for supporters to donate via Paystack, sign up to volunteer, and read field stories.',
+      'Website and donation platform for The Rural Girl Child Advancement Network. Supporters can donate through Paystack, sign up to volunteer and read stories from the field.',
     techIcons: ['react', 'typescript', 'tailwind', 'nodejs', 'express', 'paystack', 'cloudinary', 'brevo'],
     // Preserved case study fields
     desc: 'Responsive web platform and content management system for The Rural Girl Child Advancement Network, featuring Paystack donation processing, community blog, and volunteer management.',
@@ -94,7 +93,7 @@ export const projects = [
     githubUrl: 'https://github.com/sheddy-cyber/kyrios-family-church',
     year: '2026',
     summary:
-      'Warm community website where members and first-time guests can watch or listen to sermons, check service schedules, plan a Sunday visit, and give online.',
+      'Church website where members and first-time guests can watch or listen to sermons, check service times, plan a Sunday visit and give online.',
     techIcons: ['react', 'typescript', 'tailwind', 'media', 'whatsapp', 'netlify'],
     desc: 'Modern, responsive community web platform for Kyrios Family Church featuring sermon media streaming, event management, visitor onboarding, and online giving workflows.',
     architecture:
@@ -134,7 +133,7 @@ export const projects = [
     githubUrl: 'https://github.com/sheddy-cyber/vibeskool',
     year: '2026',
     summary:
-      'An online coding classroom where beginners write and run Python and JavaScript right inside the browser, with guided lessons and zero setup.',
+      'An online coding classroom where beginners write and run Python and JavaScript right inside the browser, with guided lessons and nothing to install.',
     techIcons: ['react', 'vite', 'monaco', 'canvas', 'nodejs', 'express', 'supabase', 'google'],
     desc: 'Collaborative engineering classroom and coding platform teaching Minimum Effective Knowledge (MEK) for software development and AI-assisted programming with zero-config in-browser execution and live telemetry.',
     architecture:
@@ -173,7 +172,6 @@ export const projects = [
     fullName: 'Record Am',
     thumbnail: '/projects/record-am.png',
     liveUrl: 'https://record-am.vercel.app/',
-    githubUrl: 'https://github.com/sheddy-cyber/record-am',
     year: '2026',
     summary:
       'A mobile app built for retail shops to record daily sales, track stock levels, follow up on customer credit via WhatsApp, and balance cash, even without internet.',
@@ -212,7 +210,7 @@ export const projects = [
     type: 'mobile',
     roleLabel: 'Android Utility',
     name: 'grab',
-    fullName: 'grab — Social Video Extractor',
+    fullName: 'grab, a social video downloader',
     thumbnail: '/projects/grab.png',
     liveUrl: 'https://grabsocialvideos.vercel.app/',
     githubUrl: 'https://github.com/sheddy-cyber/grab',
@@ -298,7 +296,7 @@ export const projects = [
     githubUrl: 'https://github.com/sheddy-cyber/The24Log',
     year: '2025',
     summary:
-      'A quiet daily planner for accounting for all 24 hours of your day. Keeps your records privately on your own device and works completely offline.',
+      'A daily planner for logging what you did in each of the 24 hours of your day. Your data stays on your device and the app works offline.',
     techIcons: ['javascript', 'html5', 'css3', 'pwa'],
     desc: 'Privacy-first daily time-accounting ledger and Progressive Web Application (PWA) built on a zero-dependency reactive architecture with discrete 24-hour block logging.',
     architecture:

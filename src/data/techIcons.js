@@ -4,6 +4,38 @@
  */
 
 export const TECH_ICONS = {
+  motion: {
+    label: 'Motion (Framer Motion)',
+    bg: '#fffbe0',
+    bgDark: 'rgba(255, 244, 43, 0.16)',
+    svg: `<svg viewBox="0 0 24 24" fill="none">
+      <path d="M3 18.5L9.2 5.5h3.4L6.4 18.5H3z" fill="#e6c800"/>
+      <path d="M10.4 18.5L16.6 5.5H20l-6.2 13h-3.4z" fill="#e6c800"/>
+      <circle cx="19.2" cy="16.3" r="2.2" fill="#e6c800"/>
+    </svg>`,
+  },
+  solidity: {
+    label: 'Solidity',
+    bg: '#f2f2f5',
+    bgDark: 'rgba(255, 255, 255, 0.12)',
+    invertOnDark: true,
+    svg: `<svg viewBox="0 0 24 24" fill="none">
+      <path d="M15.6 2.5L12 9H4.8l3.6-6.5h7.2z" fill="#363636" fill-opacity=".45"/>
+      <path d="M12 9h7.2l-3.6-6.5H8.4L12 9z" fill="#363636" fill-opacity=".6"/>
+      <path d="M8.4 21.5L12 15h7.2l-3.6 6.5H8.4z" fill="#363636" fill-opacity=".45"/>
+      <path d="M12 15H4.8l3.6 6.5h7.2L12 15z" fill="#363636" fill-opacity=".6"/>
+      <path d="M8.4 2.5L4.8 9 8.4 15.5 12 9 8.4 2.5zM15.6 8.5L12 15l3.6 6.5 3.6-6.5-3.6-6.5z" fill="#363636" fill-opacity=".8"/>
+    </svg>`,
+  },
+  base: {
+    label: 'Base (L2)',
+    bg: '#eef3ff',
+    bgDark: 'rgba(0, 82, 255, 0.2)',
+    svg: `<svg viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="9.5" fill="#0052ff"/>
+      <rect x="2" y="11.05" width="10.5" height="1.9" fill="#ffffff"/>
+    </svg>`,
+  },
   react: {
     label: 'React',
     bg: '#eff9ff',
@@ -28,6 +60,7 @@ export const TECH_ICONS = {
   },
   nextjs: {
     label: 'Next.js',
+    invertOnDark: true,
     bg: '#f2f2f5',
     bgDark: 'rgba(255, 255, 255, 0.12)',
     svg: `<svg viewBox="0 0 24 24" fill="none">
@@ -102,6 +135,7 @@ export const TECH_ICONS = {
   },
   express: {
     label: 'Express',
+    invertOnDark: true,
     bg: '#f2f2f5',
     bgDark: 'rgba(255, 255, 255, 0.12)',
     svg: `<svg viewBox="0 0 24 24" fill="none">
@@ -120,6 +154,7 @@ export const TECH_ICONS = {
   },
   flask: {
     label: 'Flask',
+    invertOnDark: true,
     bg: '#f3f3f6',
     bgDark: 'rgba(255, 255, 255, 0.14)',
     svg: `<svg viewBox="0 0 24 24" fill="none">
@@ -155,6 +190,7 @@ export const TECH_ICONS = {
   },
   expo: {
     label: 'Expo',
+    invertOnDark: true,
     bg: '#f2f2f5',
     bgDark: 'rgba(255, 255, 255, 0.14)',
     svg: `<svg viewBox="0 0 24 24" fill="none">
@@ -182,6 +218,7 @@ export const TECH_ICONS = {
   },
   prisma: {
     label: 'Prisma',
+    invertOnDark: true,
     bg: '#f0f4f8',
     bgDark: 'rgba(90, 103, 216, 0.18)',
     svg: `<svg viewBox="0 0 24 24" fill="none">
@@ -394,5 +431,7 @@ export function resolveTechIconKey(rawLabel) {
   if (s.includes('multimedia')) return 'media'
   if (s.includes('zustand')) return 'zustand'
   if (s.includes('monaco')) return 'monaco'
+  if (s.includes('motion')) return 'motion'
+  if (s.includes('solidity')) return 'solidity'
   return null
 }

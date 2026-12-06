@@ -5,16 +5,16 @@
     <main ref="mainRef">
       <HeroSection />
       <WorksSection @select-project="selectedProject = $event" />
-      <ServicesSection @inquire="selectedService = $event" />
+      <ServicesSection />
       <AboutSection />
+      <EducationSection />
+      <SideSection />
       <WritingSection />
-      <ContactSection :initialService="selectedService" />
+      <ContactSection />
     </main>
 
-    <CaseStudyModal
-      :project="selectedProject"
-      @close="selectedProject = null"
-    />
+    <CaseStudyModal :project="selectedProject" @close="selectedProject = null" />
+    <ContactModal />
   </div>
 </template>
 
@@ -25,84 +25,65 @@ import HeroSection from './components/HeroSection.vue'
 import WorksSection from './components/WorksSection.vue'
 import ServicesSection from './components/ServicesSection.vue'
 import AboutSection from './components/AboutSection.vue'
+import EducationSection from './components/EducationSection.vue'
+import SideSection from './components/SideSection.vue'
 import WritingSection from './components/WritingSection.vue'
 import ContactSection from './components/ContactSection.vue'
 import CaseStudyModal from './components/CaseStudyModal.vue'
+import ContactModal from './components/ContactModal.vue'
+import { initLenis, destroyLenis } from './composables/useLenis'
 
 const mainRef = ref(null)
 const selectedProject = ref(null)
-const selectedService = ref('')
 
-let intersectionObserver = null
-let mutationObserver = null
-let scrollRaf = null
+let io = null
+let mo = null
 
-function revealAboveOrInView() {
-  const vh = window.innerHeight || 900
-  document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => {
-    const rect = el.getBoundingClientRect()
-    if (rect.top <= vh + 140) {
-      el.classList.add('is-visible')
-      intersectionObserver?.unobserve(el)
-    } else {
-      intersectionObserver?.observe(el)
-    }
-  })
-}
-
-function onScrollCheck() {
-  if (scrollRaf) return
-  scrollRaf = requestAnimationFrame(() => {
-    scrollRaf = null
-    revealAboveOrInView()
+function observeReveals() {
+  document.querySelectorAll('.reveal:not(.is-visible):not([data-observed])').forEach((el) => {
+    el.setAttribute('data-observed', '')
+    io.observe(el)
   })
 }
 
 onMounted(() => {
-  const prefersReduced =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  initLenis()
 
-  if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reduced || typeof IntersectionObserver === 'undefined') {
     document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'))
     return
   }
 
-  intersectionObserver = new IntersectionObserver(
+  io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible')
-          intersectionObserver?.unobserve(entry.target)
+          io.unobserve(entry.target)
         }
       })
     },
-    { threshold: 0.01, rootMargin: '120px 0px 120px 0px' }
+    { threshold: 0.1, rootMargin: '0px 0px -6% 0px' }
   )
 
-  revealAboveOrInView()
-  window.addEventListener('scroll', onScrollCheck, { passive: true })
+  observeReveals()
 
-  if (mainRef.value && typeof MutationObserver !== 'undefined') {
-    mutationObserver = new MutationObserver(() => {
-      revealAboveOrInView()
-    })
-    mutationObserver.observe(mainRef.value, { childList: true, subtree: true })
-  }
+  // Re-scan when sections re-render (e.g. project filter changes)
+  mo = new MutationObserver(observeReveals)
+  mo.observe(mainRef.value, { childList: true, subtree: true })
 })
 
 onUnmounted(() => {
-  intersectionObserver?.disconnect()
-  mutationObserver?.disconnect()
-  window.removeEventListener('scroll', onScrollCheck)
-  if (scrollRaf) cancelAnimationFrame(scrollRaf)
+  io?.disconnect()
+  mo?.disconnect()
+  destroyLenis()
 })
 </script>
 
 <style scoped>
 .site-shell {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
+
 </style>

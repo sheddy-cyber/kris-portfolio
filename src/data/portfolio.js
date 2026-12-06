@@ -1,81 +1,88 @@
 export const services = [
   {
     id: 'websites',
-    title: 'Websites & Web Apps',
+    title: 'Websites and web apps',
     summary:
-      'Clean, fast websites and custom web tools built to look sharp on phones, tablets, and laptops while making it easy for visitors to understand your work.',
-    points: [
-      'Company, nonprofit, and community websites',
-      'Interactive web apps and member dashboards',
-      'Search-friendly pages that load quickly on mobile data',
-    ],
+      'Websites for nonprofits, schools, churches and small businesses, plus custom web tools when a plain website is not enough. Built to load quickly on mobile data and to be easy to read on any screen.',
+    points: ['Organisation and business websites', 'Member portals and booking tools', 'SEO basics set up from day one'],
     optionValue: 'Websites & Web Apps',
   },
   {
-    id: 'mobile',
-    title: 'Mobile Apps',
+    id: 'dashboards',
+    title: 'Admin dashboards and CMS',
     summary:
-      'iPhone and Android apps designed for everyday reliability, smooth scrolling, and saving work even when the internet connection drops.',
-    points: [
-      'iOS and Android apps from a single shared codebase',
-      'Offline-first tools for shops and field teams',
-      'Receipts, notifications, and fingerprint sign-in',
-    ],
+      'A private admin area where your team can publish posts, upload media, manage users and see donations or orders come in, without asking a developer every time.',
+    points: ['Blog, news and media publishing', 'User roles and secure sign-in', 'Tables, filters, charts and CSV export'],
+    optionValue: 'Admin Dashboards & CMS',
+  },
+  {
+    id: 'mobile',
+    title: 'Mobile apps',
+    summary:
+      'Android and iPhone apps from one codebase. I have built offline-first apps that keep working when the network drops and sync once it comes back.',
+    points: ['React Native and Expo', 'Offline storage and background sync', 'Push notifications, receipts and biometric lock'],
     optionValue: 'Mobile Apps',
   },
   {
     id: 'systems',
-    title: 'Payments, Accounts & Data',
+    title: 'Payments, APIs and databases',
     summary:
-      'The behind-the-scenes setup that keeps your product dependable: customer sign-ins, online donations or checkout, automated emails, and tidy databases.',
-    points: [
-      'Paystack payments and webhook confirmation',
-      'Automatic welcome, receipt, and alert emails',
-      'Protected user accounts and organized databases',
-    ],
-    optionValue: 'Payments, Accounts & Data',
+      'The server side of your product: accounts, Paystack payments confirmed by webhook, automatic emails and a database that is organised and backed up.',
+    points: ['Node.js and Express APIs', 'Paystack checkout and donations', 'PostgreSQL, Supabase and MongoDB'],
+    optionValue: 'Payments, APIs & Databases',
+  },
+  {
+    id: 'design',
+    title: 'UI design and prototypes',
+    summary:
+      'I worked as a graphic designer before I wrote code. I can design your screens in Figma first, so you can click through a prototype and give feedback before anything is built.',
+    points: ['Wireframes and full screen designs', 'Clickable Figma prototypes', 'Small reusable component kits'],
+    optionValue: 'UI Design & Prototyping',
   },
   {
     id: 'upgrades',
-    title: 'Website Reviews & Upgrades',
+    title: 'Website reviews and fixes',
     summary:
-      'Already have a website that feels slow, outdated, or broken on mobile? I review what is slowing it down, fix rough edges, and bring it up to standard.',
-    points: [
-      'Full review of speed, mobile layout, and usability',
-      'Updates for custom sites, Shopify, WordPress, or Webflow',
-      'Fresh design updates without losing what works',
-    ],
+      'If your current site is slow, looks broken on phones or is hard to update, I will review it, tell you what is wrong in plain language and fix it.',
+    points: ['Speed and mobile layout review', 'WordPress, Shopify, Webflow or custom code', 'Redesigns that keep your existing content'],
     optionValue: 'Website Reviews & Upgrades',
   },
 ]
 
 export const experience = [
   {
-    period: 'Jul 2025 — Present',
+    period: '2026 – Present',
+    organization: 'IFIXDIGITAL Academy',
+    role: 'Web Design Tutor',
+    desc: 'I teach web design to beginners: layout, typography, HTML, CSS and JavaScript, and how to plan a site in Figma before building it. Students finish the course with sites they built themselves.',
+    icons: ['html5', 'css3', 'javascript', 'figma'],
+  },
+  {
+    period: 'Jul 2025 – Present',
     organization: 'PYTHRON',
-    role: 'Founder & App Developer',
-    desc: 'Building independent products that solve practical problems across retail, education, media, and daily productivity, from an offline bookkeeping app for shop owners to an online coding classroom and Android utilities.',
+    role: 'Founder and App Developer',
+    desc: 'My own studio for products I design and build myself, including an offline bookkeeping app for shop owners, an in-browser coding classroom and an Android video downloader.',
     icons: ['react', 'nextjs', 'react-native', 'nodejs', 'python', 'postgresql', 'typescript'],
   },
   {
-    period: 'Mar 2026 — Jun 2026',
+    period: 'Mar 2026 – Jun 2026',
     organization: 'RUGAN',
     role: 'Full-Stack Web Developer',
-    desc: 'Turned designer Figma files into the live RUGAN website and built everything behind the scenes, including a story blog, automated email confirmations, and Paystack donation tracking.',
+    desc: 'Built the RUGAN website from the designer\'s Figma files, plus the backend: a story blog, confirmation emails, and Paystack donations with tracking.',
     icons: ['react', 'tailwind', 'nodejs', 'paystack', 'cloudinary', 'figma'],
   },
   {
-    period: '2024 — 2025',
+    period: '2024 – 2025',
     organization: 'CEDEC International Schools',
     role: 'Computer Science Teacher',
-    desc: 'Taught programming, databases, networking, and everyday computing skills. Built practical lesson guides and mentored students on real projects.',
+    desc: 'Taught programming, databases, networking and general computer skills. Wrote lesson guides and helped students build small projects of their own.',
     icons: ['python', 'javascript', 'html5', 'css3', 'postgresql'],
   },
   {
-    period: '2018 — 2020',
+    period: '2018 – 2020',
     organization: 'Modem Computer Technology',
     role: 'Graphic Designer',
-    desc: 'Created brand identities, flyers, brochures, presentations, and print-ready layouts, building the visual eye and layout discipline I still bring to software today.',
+    desc: 'Designed logos, flyers, brochures, presentations and print layouts for clients. It is where I learned spacing, type and hierarchy.',
     icons: ['figma'],
   },
 ]
@@ -106,7 +113,9 @@ export const coreTools = [
   'typescript',
   'javascript',
   'tailwind',
+  'motion',
   'nodejs',
+  'express',
   'python',
   'kotlin',
   'postgresql',
@@ -115,6 +124,45 @@ export const coreTools = [
   'paystack',
   'figma',
 ]
+
+export const education = [
+  {
+    kind: 'Degree',
+    title: 'B.Sc. Computer and Robotics Education',
+    institution: 'University of Nigeria, Nsukka (UNN)',
+    period: '2020 – 2024',
+    status: 'completed',
+  },
+  {
+    kind: 'Certification',
+    title: 'Aptech Certified Web Developer',
+    institution: 'Full-Stack Web Development, Aptech, Ajah',
+    period: '2025 – 2026',
+    status: 'completed',
+  },
+  {
+    kind: 'Certification',
+    title: 'AI and Automation',
+    institution: 'TS Academy',
+    period: 'In view',
+    status: 'upcoming',
+  },
+]
+
+export const sideProject = {
+  name: 'Chess Wager',
+  summary:
+    'Two players each put a stake into a Solidity escrow contract and play a game of chess in the browser. When the game ends, both players sign the result and the contract pays the winner. If someone stops playing, timeout rules decide. Moves are synced through Supabase so the board updates live and games can be replayed, but only the contract handles money.',
+  githubUrl: 'https://github.com/sheddy-cyber/chess-wager',
+  status: 'Work in progress, running on the Base Sepolia testnet',
+  stack: ['solidity', 'base', 'typescript', 'react', 'vite', 'supabase'],
+  details: [
+    ['Contract', 'Solidity, deployed with Hardhat Ignition'],
+    ['Results', 'Signed by both players (EIP-712)'],
+    ['Frontend', 'React, wagmi, viem, chess.js'],
+    ['Live moves', 'Supabase'],
+  ],
+}
 
 export const contactInfo = {
   email: 'christophershedrach61@gmail.com',

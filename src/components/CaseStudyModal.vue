@@ -33,7 +33,7 @@
             </button>
           </div>
 
-          <div class="sheet-body">
+          <div class="sheet-body" data-lenis-prevent>
             <header class="sheet-header">
               <p class="sheet-role">{{ project.roleLabel }}</p>
               <h2 class="sheet-title">{{ project.fullName || project.name }}</h2>
@@ -55,12 +55,12 @@
             </div>
 
             <div class="sheet-section">
-              <h3>Overview &amp; System Design</h3>
+              <h3>How it works</h3>
               <p>{{ project.architecture }}</p>
             </div>
 
             <div v-if="project.challenges?.length" class="sheet-section">
-              <h3>Key Challenges Solved</h3>
+              <h3>Problems I solved</h3>
               <div class="challenges-grid">
                 <div v-for="(ch, i) in project.challenges" :key="i" class="challenge-card">
                   <h4>{{ ch.title }}</h4>
@@ -70,7 +70,7 @@
             </div>
 
             <div class="sheet-section">
-              <h3>Tools &amp; Technologies</h3>
+              <h3>Built with</h3>
               <div class="sheet-tech-list">
                 <template v-for="item in project.stack" :key="item">
                   <div class="stack-item">
@@ -120,6 +120,7 @@
 
 <script setup>
 import { watch, onUnmounted } from 'vue'
+import { lockScroll } from '../composables/useLenis'
 import TechIcon from './TechIcon.vue'
 import { resolveTechIconKey } from '../data/techIcons'
 
@@ -138,19 +139,16 @@ function onKeyDown(e) {
 watch(
   () => props.project,
   (val) => {
+    lockScroll(!!val)
     if (val) {
-      document.body.style.overflow = 'hidden'
       window.addEventListener('keydown', onKeyDown)
     } else {
-      document.body.style.overflow = ''
       window.removeEventListener('keydown', onKeyDown)
     }
-  },
-  { immediate: true }
+  }
 )
 
 onUnmounted(() => {
-  document.body.style.overflow = ''
   window.removeEventListener('keydown', onKeyDown)
 })
 </script>
@@ -160,7 +158,7 @@ onUnmounted(() => {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(0, 0, 0, 0.56);
+  background: var(--overlay);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   display: flex;
@@ -173,10 +171,11 @@ onUnmounted(() => {
   width: 100%;
   max-width: 820px;
   max-height: min(88vh, 920px);
-  background: #ffffff;
-  color: var(--ink-primary);
-  border-radius: 26px;
-  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.32);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -187,8 +186,8 @@ onUnmounted(() => {
   align-items: center;
   justify-content: space-between;
   padding: 18px 28px;
-  border-bottom: 1px solid var(--hairline-light);
-  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(12px);
   flex-shrink: 0;
 }
@@ -198,12 +197,12 @@ onUnmounted(() => {
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: var(--ink-secondary);
+  color: var(--text-2);
 }
 
 .sheet-badge {
   font-weight: 600;
-  color: var(--ink-primary);
+  color: var(--text);
 }
 
 .sheet-close {
@@ -211,8 +210,8 @@ onUnmounted(() => {
   height: 34px;
   border-radius: 50%;
   border: none;
-  background: var(--bg-stone);
-  color: var(--ink-primary);
+  background: var(--surface-2);
+  color: var(--text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -221,7 +220,7 @@ onUnmounted(() => {
 }
 
 .sheet-close:hover {
-  background: #e5e5ea;
+  background: var(--surface-3);
   transform: scale(1.04);
 }
 
@@ -246,23 +245,22 @@ onUnmounted(() => {
 .sheet-role {
   font-size: 13px;
   font-weight: 600;
-  color: var(--blue);
+  color: var(--accent);
   margin-bottom: 6px;
 }
 
 .sheet-title {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
-  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+    font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
   margin-bottom: 12px;
 }
 
 .sheet-desc {
   font-size: 16px;
   line-height: 1.6;
-  color: var(--ink-secondary);
+  color: var(--text-2);
 }
 
 .sheet-preview {
@@ -270,9 +268,9 @@ onUnmounted(() => {
   aspect-ratio: 2.14 / 1;
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid var(--hairline-light);
-  background: var(--bg-stone);
-  box-shadow: var(--shadow-device);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  box-shadow: var(--shadow);
 }
 
 .sheet-preview img {
@@ -296,7 +294,7 @@ onUnmounted(() => {
 }
 
 .metric-card {
-  background: var(--bg-stone);
+  background: var(--surface-2);
   border-radius: 16px;
   padding: 18px 20px;
   display: flex;
@@ -308,12 +306,12 @@ onUnmounted(() => {
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.025em;
-  color: var(--ink-primary);
+  color: var(--text);
 }
 
 .metric-lbl {
   font-size: 13px;
-  color: var(--ink-secondary);
+  color: var(--text-2);
 }
 
 .sheet-section h3 {
@@ -321,13 +319,13 @@ onUnmounted(() => {
   font-weight: 600;
   letter-spacing: -0.02em;
   margin-bottom: 10px;
-  color: var(--ink-primary);
+  color: var(--text);
 }
 
 .sheet-section > p {
   font-size: 15px;
   line-height: 1.65;
-  color: var(--ink-secondary);
+  color: var(--text-2);
 }
 
 .challenges-grid {
@@ -336,7 +334,7 @@ onUnmounted(() => {
 }
 
 .challenge-card {
-  background: var(--bg-stone);
+  background: var(--surface-2);
   border-radius: 16px;
   padding: 18px 20px;
 }
@@ -346,13 +344,13 @@ onUnmounted(() => {
   font-weight: 600;
   letter-spacing: -0.015em;
   margin-bottom: 6px;
-  color: var(--ink-primary);
+  color: var(--text);
 }
 
 .challenge-card p {
   font-size: 14px;
   line-height: 1.6;
-  color: var(--ink-secondary);
+  color: var(--text-2);
 }
 
 .sheet-tech-list {
@@ -365,12 +363,12 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--bg-stone);
+  background: var(--surface-2);
   padding: 6px 12px;
   border-radius: 9999px;
   font-size: 13px;
   font-weight: 500;
-  color: var(--ink-primary);
+  color: var(--text);
 }
 
 .sheet-footer {
@@ -378,7 +376,7 @@ onUnmounted(() => {
   flex-wrap: wrap;
   gap: 12px;
   padding-top: 12px;
-  border-top: 1px solid var(--hairline-light);
+  border-top: 1px solid var(--line);
 }
 
 .footer-btn {
@@ -395,22 +393,22 @@ onUnmounted(() => {
 }
 
 .footer-btn.primary {
-  background: var(--blue);
+  background: var(--accent);
   color: #ffffff;
 }
 
 .footer-btn.primary:hover {
-  background: var(--blue-hover);
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
 .footer-btn.secondary {
-  background: var(--bg-stone);
-  color: var(--ink-primary);
+  background: var(--surface-2);
+  color: var(--text);
 }
 
 .footer-btn.secondary:hover {
-  background: #e5e5ea;
+  background: var(--surface-3);
 }
 
 /* Modal Transitions */
@@ -421,7 +419,7 @@ onUnmounted(() => {
 
 .modal-enter-active .modal-sheet,
 .modal-leave-active .modal-sheet {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  transition: transform 0.55s var(--ease-out), opacity 0.3s ease;
 }
 
 .modal-enter-from,
@@ -431,7 +429,7 @@ onUnmounted(() => {
 
 .modal-enter-from .modal-sheet,
 .modal-leave-to .modal-sheet {
-  transform: translateY(16px) scale(0.98);
+  transform: translateY(24px);
   opacity: 0;
 }
 </style>

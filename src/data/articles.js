@@ -4,7 +4,8 @@
  * To add a new article:
  * 1. Add an object to the `articles` array below.
  * 2. Specify the title, platform ('Dev.to' | 'Medium' | 'Hashnode' | 'Substack' | 'LinkedIn' | 'Custom'),
- *    url (link to your live post), date, readTime, tags, summary, and optional takeaways.
+ *    url (link to your live post), date, readTime, tags, and a short summary (2-3 sentences).
+ * 3. While a post is still being written, set `upcoming: true` (url optional) to show it as "coming soon".
  */
 
 export const PLATFORMS = {
@@ -12,7 +13,7 @@ export const PLATFORMS = {
     name: 'Dev.to',
     color: '#0a0a0a',
     accent: '#3b82f6',
-    icon: `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H5.32v4.36h1.26c.38 0 .66-.08.84-.23.18-.16.27-.42.27-.79v-2.32c0-.37-.09-.63-.27-.79zm-4.42-3.05h4.42c1.07 0 1.9.29 2.5 8.7.6.58.9 1.4.9 2.45v2.36c0 1.05-.3 1.87-.9 2.45-.6.58-1.43.87-2.5.87H3V7zm9.64 0h2.64l1.64 5.92 1.64-5.92h2.64l-2.82 8.7h-2.92l-2.82-8.7zm10.78 0h-4.42v8.7h4.42v-1.74h-2.68v-1.74h2.24v-1.74h-2.24V8.74h2.68V7z"/></svg>`
+    icon: `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/></svg>`
   },
   'Medium': {
     name: 'Medium',
@@ -49,12 +50,7 @@ export const articles = [
     date: 'Sep 2026',
     readTime: '7 min read',
     tags: ['Android', 'Kotlin', 'Python', 'yt-dlp', 'FFmpeg', 'Open Source'],
-    featured: true,
-    summary: "A transparent engineering breakdown of architecting 'grab' (an open-source Android video downloader) and its Python backend: bypassing strict YouTube bot detection with yt-dlp, resolving separate AV streams and codec incompatibility with FFmpeg, and surviving 512MB RAM constraints on production servers.",
-    takeaways: [
-      'Bypassing YouTube datacenter IP blacklists and bot checks using yt-dlp plugins, cookies, and PoToken mechanisms.',
-      'Merging disparate video/audio streams and engineering format-selection queries for WhatsApp-compatible H.264 / AAC codecs.',
-      'Optimizing memory usage and preventing OOM crashes on resource-constrained 512MB RAM cloud environments.'
-    ]
+    summary:
+      'How I built grab, an open-source Android app for saving social media videos, and the backend problems behind it: getting past YouTube bot checks, merging separate audio and video streams into phone-friendly files, and keeping it all running on a 512MB server.',
   }
 ]
