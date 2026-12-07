@@ -82,8 +82,8 @@ export const experience = [
     period: '2018 – 2020',
     organization: 'Modem Computer Technology',
     role: 'Graphic Designer',
-    desc: 'Designed logos, flyers, brochures, presentations and print layouts for clients in CorelDRAW and Photoshop. It is where I learned spacing, type and hierarchy.',
-    icons: ['coreldraw', 'photoshop'],
+    desc: 'Designed logos, banners, flyers, brochures, presentations and print layouts for clients in CorelDRAW, Photoshop and PowerPoint. It is where I learned spacing, type and hierarchy.',
+    icons: ['coreldraw', 'photoshop', 'powerpoint'],
   },
 ]
 

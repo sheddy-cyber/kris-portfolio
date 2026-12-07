@@ -392,6 +392,15 @@ export const TECH_ICONS = {
       <path d="M15.2 12l2.6-2.6 1.2 1.2-2.6 2.6-1.6.4.4-1.6z" fill="#ffffff"/>
     </svg>`,
   },
+  powerpoint: {
+    label: 'PowerPoint',
+    bg: '#fcefea',
+    bgDark: 'rgba(209, 71, 38, 0.18)',
+    svg: `<svg viewBox="0 0 24 24" fill="none">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#c43e1c"/>
+      <path d="M9 17V7.5h3.4a3 3 0 0 1 0 6H9" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+  },
   scratch: {
     label: 'Scratch',
     bg: '#fff6e5',
