@@ -14,7 +14,7 @@ Built with **Vue 3**, **Vite**, **Lenis**, and **Motion**.
 
 ## Features
 
-- Light mode by default, with a dark mode toggle that is remembered in `localStorage`.
+- Light mode from 07:00 to 19:00 on the visitor's clock and dark mode otherwise. The toggle overrides this until the next 07:00 or 19:00 switch, and an open page switches by itself at those times.
 - The nav hides while scrolling down and returns on scroll up.
 - Lenis smooth scrolling, Motion scroll effects, and reduced-motion fallbacks.
 

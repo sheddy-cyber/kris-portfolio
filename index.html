@@ -56,16 +56,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mr+Dafoe&display=swap" rel="stylesheet" />
 
-  <!-- Apply the saved theme before first paint to avoid a flash -->
+  <!-- Pick the theme before first paint to avoid a flash.
+       Light from 07:00 to 19:00 on the visitor's clock, dark otherwise.
+       A choice made with the toggle lasts until the next 07:00 or 19:00.
+       Keep in step with src/composables/useTheme.js. -->
   <script>
     (function () {
+      var hour = new Date().getHours()
+      var theme = hour >= 7 && hour < 19 ? 'light' : 'dark'
       try {
-        // Light by default; dark only if the visitor chose it with the toggle
-        var theme = localStorage.getItem('ks-theme') === 'dark' ? 'dark' : 'light'
-        document.documentElement.setAttribute('data-theme', theme)
+        var choice = JSON.parse(localStorage.getItem('ks-theme-choice') || 'null')
+        if (choice && Date.now() < choice.until && (choice.theme === 'light' || choice.theme === 'dark')) {
+          theme = choice.theme
+        }
       } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'light')
+        /* storage unavailable: use the time of day */
       }
+      document.documentElement.setAttribute('data-theme', theme)
+      var meta = document.querySelector('meta[name="theme-color"]')
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff')
     })()
   </script>
 </head>
