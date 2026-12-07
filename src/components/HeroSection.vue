@@ -41,9 +41,17 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { scroll } from 'motion'
-import portraitSvg from '../assets/kris-portrait.svg?raw'
+import portraitRaw from '../assets/kris-portrait.svg?raw'
 import { contactInfo } from '../data/portfolio'
 import { openContact } from '../composables/useContact'
+
+// The tone layers all end on the same outline, so the lighter ones peek out as a
+// thin pale fringe (most visible on the dark theme). Tracing that outline once more
+// on top, in the frame's own colour, cleans the edge.
+const outline = portraitRaw.match(/class="tone-0" d="([^"]+)"/)?.[1]
+const portraitSvg = outline
+  ? portraitRaw.replace('</svg>', `<path class="portrait-edge" d="${outline}"/></svg>`)
+  : portraitRaw
 
 const heroRef = ref(null)
 let stop = null
@@ -155,6 +163,14 @@ onUnmounted(() => stop?.())
 .id-avatar :deep(.tone-4) { fill: var(--tone-4); }
 .portrait-svg :deep(.tone-5),
 .id-avatar :deep(.tone-5) { fill: var(--tone-5); }
+
+.portrait-svg :deep(.portrait-edge),
+.id-avatar :deep(.portrait-edge) {
+  fill: none;
+  stroke: var(--bg-alt);
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
 
 .hero-id {
   display: none;
