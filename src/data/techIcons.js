@@ -197,6 +197,28 @@ export const TECH_ICONS = {
       <path d="M4.2 18.2c.6.8 1.5.5 2-.3l5-8.2c.4-.6 1.2-.6 1.6 0l5 8.2c.5.8 1.4 1.1 2 .3.6-.7.2-1.7-.3-2.6l-5.7-9.6c-.7-1.1-1.2-1.5-1.8-1.5s-1.1.4-1.8 1.5L4.5 15.6c-.5.9-.9 1.9-.3 2.6z" fill="#1d1d1f"/>
     </svg>`,
   },
+  django: {
+    label: 'Django',
+    bg: '#ebf5ef',
+    bgDark: 'rgba(68, 183, 139, 0.18)',
+    svg: `<svg viewBox="0 0 24 24" fill="none">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#092e20"/>
+      <rect x="10.1" y="5.2" width="1.8" height="12.3" rx=".4" fill="#ffffff"/>
+      <ellipse cx="8" cy="13.6" rx="2.9" ry="3.4" stroke="#ffffff" stroke-width="1.7"/>
+      <rect x="13.9" y="5.2" width="1.8" height="1.8" rx=".4" fill="#ffffff"/>
+      <path d="M14.8 8.6v7.6c0 1.9-.8 2.9-2.6 3.3" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>`,
+  },
+  drf: {
+    label: 'Django REST Framework',
+    bg: '#fbeeee',
+    bgDark: 'rgba(220, 60, 60, 0.18)',
+    svg: `<svg viewBox="0 0 24 24" fill="none">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#a30000"/>
+      <path d="M9.6 6.8c-1.6 0-2.1.6-2.1 1.9v1.6c0 .9-.5 1.5-1.4 1.7.9.2 1.4.8 1.4 1.7v1.6c0 1.3.5 1.9 2.1 1.9M14.4 6.8c1.6 0 2.1.6 2.1 1.9v1.6c0 .9.5 1.5 1.4 1.7-.9.2-1.4.8-1.4 1.7v1.6c0 1.3-.5 1.9-2.1 1.9" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="1.2" fill="#ffffff"/>
+    </svg>`,
+  },
   postgresql: {
     label: 'PostgreSQL',
     bg: '#eef4ff',
@@ -409,6 +431,8 @@ export function resolveTechIconKey(rawLabel) {
   if (s.includes('css')) return 'css3'
   if (s.includes('node.js')) return 'nodejs'
   if (s.includes('express')) return 'express'
+  if (s.includes('django rest')) return 'drf'
+  if (s.includes('django')) return 'django'
   if (s.includes('flask')) return 'flask'
   if (s.includes('python')) return 'python'
   if (s.includes('kotlin') || s.includes('android')) return 'android'
