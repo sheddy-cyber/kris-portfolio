@@ -39,8 +39,11 @@ const selectedProject = ref(null)
 let io = null
 let mo = null
 
+// Revealed elements get a data attribute, not a class: Vue rewrites the class
+// list whenever a component's class binding changes (an accordion opening),
+// which would wipe out a class added here and hide the element again.
 function observeReveals() {
-  document.querySelectorAll('.reveal:not(.is-visible):not([data-observed])').forEach((el) => {
+  document.querySelectorAll('.reveal:not([data-revealed]):not([data-observed])').forEach((el) => {
     el.setAttribute('data-observed', '')
     io.observe(el)
   })
@@ -51,7 +54,7 @@ onMounted(() => {
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (reduced || typeof IntersectionObserver === 'undefined') {
-    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'))
+    document.querySelectorAll('.reveal').forEach((el) => el.setAttribute('data-revealed', ''))
     return
   }
 
@@ -59,7 +62,7 @@ onMounted(() => {
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
+          entry.target.setAttribute('data-revealed', '')
           io.unobserve(entry.target)
         }
       })
