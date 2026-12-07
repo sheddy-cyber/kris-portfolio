@@ -9,7 +9,17 @@
         aria-labelledby="contact-modal-title"
         @click.self="closeContact"
       >
-        <div class="modal-sheet" data-lenis-prevent>
+        <div ref="sheetEl" class="modal-sheet" data-lenis-prevent>
+          <div
+            class="sheet-grab"
+            aria-hidden="true"
+            @touchstart.passive="drag.onTouchStart"
+            @touchmove.passive="drag.onTouchMove"
+            @touchend="drag.onTouchEnd"
+            @touchcancel="drag.onTouchEnd"
+          >
+            <span></span>
+          </div>
           <button type="button" class="sheet-close" aria-label="Close contact form" @click="closeContact">
             <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
               <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
@@ -40,12 +50,17 @@
 </template>
 
 <script setup>
-import { watch, onUnmounted, nextTick } from 'vue'
+import { ref, watch, onUnmounted, nextTick } from 'vue'
 import portraitSvg from '../assets/kris-portrait.svg?raw'
 import { contactModal, closeContact } from '../composables/useContact'
 import { lockScroll } from '../composables/useLenis'
+import { useSheetDrag } from '../composables/useSheetDrag'
 import { contactInfo } from '../data/portfolio'
 import ContactForm from './ContactForm.vue'
+
+// Phones: drag the sheet's top edge down to close it
+const sheetEl = ref(null)
+const drag = useSheetDrag(() => sheetEl.value, closeContact)
 
 function onKey(e) {
   if (e.key === 'Escape') closeContact()
@@ -60,7 +75,10 @@ watch(
     if (open) {
       lastFocus = document.activeElement
       window.addEventListener('keydown', onKey)
-      nextTick(() => document.querySelector('.modal-sheet input')?.focus({ preventScroll: true }))
+      // On touch screens, don't pop the keyboard up before the visitor has read the sheet
+      if (!window.matchMedia('(pointer: coarse)').matches) {
+        nextTick(() => document.querySelector('.modal-sheet input')?.focus({ preventScroll: true }))
+      }
     } else {
       window.removeEventListener('keydown', onKey)
       lastFocus?.focus?.({ preventScroll: true })
@@ -180,10 +198,56 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
   text-decoration: none;
 }
 
+.sheet-grab {
+  display: none;
+}
+
 @media (min-width: 640px) {
   .modal-sheet {
     padding: 40px;
   }
+}
+
+/* ---------- Phones: a bottom sheet ---------- */
+@media (max-width: 639px) {
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-sheet {
+    max-height: 94dvh;
+    padding: 30px 20px calc(20px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    border-bottom: none;
+  }
+
+  .sheet-grab {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 64px;
+    height: 30px;
+    touch-action: none;
+  }
+
+  .sheet-grab span {
+    position: absolute;
+    top: 8px;
+    left: calc(50% + 32px);
+    width: 38px;
+    height: 5px;
+    margin-left: -19px;
+    border-radius: 3px;
+    background: var(--line);
+  }
+
+  .sheet-close {
+    top: 14px;
+    right: 14px;
+  }
+
 }
 
 .modal-enter-active,
@@ -209,5 +273,14 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
 .modal-leave-to .modal-sheet {
   transform: translateY(12px);
   opacity: 0;
+}
+
+/* Phones: the sheet slides up from the bottom edge (after the default transition rules) */
+@media (max-width: 639px) {
+  .modal-enter-from .modal-sheet,
+  .modal-leave-to .modal-sheet {
+    transform: translateY(100%);
+    opacity: 1;
+  }
 }
 </style>

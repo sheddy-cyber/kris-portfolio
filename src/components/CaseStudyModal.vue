@@ -9,8 +9,15 @@
         :aria-label="project.fullName || project.name"
         @click.self="$emit('close')"
       >
-        <div class="modal-sheet">
-          <div class="sheet-topbar">
+        <div ref="sheetEl" class="modal-sheet">
+          <div
+            class="sheet-topbar"
+            @touchstart.passive="drag.onTouchStart"
+            @touchmove.passive="drag.onTouchMove"
+            @touchend="drag.onTouchEnd"
+            @touchcancel="drag.onTouchEnd"
+          >
+            <span class="sheet-handle" aria-hidden="true"></span>
             <div class="sheet-meta">
               <span class="sheet-badge">
                 {{ project.category === 'client' ? 'Client Work' : 'Personal Project' }}
@@ -119,8 +126,9 @@
 </template>
 
 <script setup>
-import { watch, onUnmounted } from 'vue'
+import { ref, watch, onUnmounted } from 'vue'
 import { lockScroll } from '../composables/useLenis'
+import { useSheetDrag } from '../composables/useSheetDrag'
 import TechIcon from './TechIcon.vue'
 import { resolveTechIconKey } from '../data/techIcons'
 
@@ -130,17 +138,22 @@ const props = defineProps({
 
 const emit = defineEmits(['close'])
 
+// Phones: drag the top bar down to close the sheet
+const sheetEl = ref(null)
+const drag = useSheetDrag(() => sheetEl.value, () => emit('close'))
+
 function onKeyDown(e) {
   if (e.key === 'Escape' && props.project) {
     emit('close')
   }
 }
 
+// Watch open/closed rather than the project, so the scroll lock stays balanced
 watch(
-  () => props.project,
-  (val) => {
-    lockScroll(!!val)
-    if (val) {
+  () => !!props.project,
+  (open) => {
+    lockScroll(open)
+    if (open) {
       window.addEventListener('keydown', onKeyDown)
     } else {
       window.removeEventListener('keydown', onKeyDown)
@@ -289,7 +302,21 @@ onUnmounted(() => {
 
 @media (max-width: 560px) {
   .sheet-metrics {
-    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .metric-card {
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
+
+  .metric-val {
+    font-size: 18px;
+  }
+
+  .metric-lbl {
+    font-size: 12px;
+    line-height: 1.3;
   }
 }
 
@@ -411,6 +438,56 @@ onUnmounted(() => {
   background: var(--surface-3);
 }
 
+.sheet-handle {
+  display: none;
+}
+
+/* ---------- Phones: a bottom sheet ---------- */
+@media (max-width: 639px) {
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-sheet {
+    max-height: 94dvh;
+    border-radius: 22px 22px 0 0;
+    border-bottom: none;
+  }
+
+  .sheet-topbar {
+    position: relative;
+    padding: 22px 20px 14px;
+    touch-action: none;
+  }
+
+  .sheet-handle {
+    display: block;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 38px;
+    height: 5px;
+    margin-left: -19px;
+    border-radius: 3px;
+    background: var(--line);
+  }
+
+  .sheet-body {
+    padding: 24px 20px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .sheet-footer {
+    flex-direction: column;
+  }
+
+  .footer-btn {
+    width: 100%;
+    height: 50px;
+  }
+
+}
+
 /* Modal Transitions */
 .modal-enter-active,
 .modal-leave-active {
@@ -431,5 +508,14 @@ onUnmounted(() => {
 .modal-leave-to .modal-sheet {
   transform: translateY(24px);
   opacity: 0;
+}
+
+/* Phones: the sheet slides up from the bottom edge (after the default transition rules) */
+@media (max-width: 639px) {
+  .modal-enter-from .modal-sheet,
+  .modal-leave-to .modal-sheet {
+    transform: translateY(100%);
+    opacity: 1;
+  }
 }
 </style>

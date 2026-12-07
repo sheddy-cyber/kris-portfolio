@@ -2,6 +2,14 @@
   <section id="top" ref="heroRef" class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
+        <!-- Phones: a compact identity row stands in for the large portrait -->
+        <div class="hero-id fade" style="--d: 0.05s">
+          <span class="id-avatar" aria-hidden="true" v-html="portraitSvg"></span>
+          <span class="id-text">
+            <strong>Kris Shedrach</strong>
+            <span>Lagos, Nigeria</span>
+          </span>
+        </div>
         <p class="hero-kicker fade" style="--d: 0.05s">Kris Shedrach, Lagos</p>
         <h1 class="hero-title fade" style="--d: 0.12s">Web and mobile developer.</h1>
         <p class="hero-lead fade" style="--d: 0.22s">
@@ -12,7 +20,7 @@
         <div class="hero-actions fade" style="--d: 0.32s">
           <a href="#work" class="btn btn-primary">View my work</a>
           <button type="button" class="btn btn-outline" @click="openContact()">Get in touch</button>
-          <a :href="contactInfo.cvUrl" :download="contactInfo.cvName" target="_blank" class="text-link">
+          <a :href="contactInfo.cvUrl" :download="contactInfo.cvName" target="_blank" class="text-link hero-cv">
             Download CV
             <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
               <path d="M8 2.5v8m0 0L4.8 7.3M8 10.5l3.2-3.2M3 13.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -135,12 +143,56 @@ onUnmounted(() => stop?.())
   height: auto;
 }
 
-.portrait-svg :deep(.tone-0) { fill: var(--tone-0); }
-.portrait-svg :deep(.tone-1) { fill: var(--tone-1); }
-.portrait-svg :deep(.tone-2) { fill: var(--tone-2); }
-.portrait-svg :deep(.tone-3) { fill: var(--tone-3); }
-.portrait-svg :deep(.tone-4) { fill: var(--tone-4); }
-.portrait-svg :deep(.tone-5) { fill: var(--tone-5); }
+.portrait-svg :deep(.tone-0),
+.id-avatar :deep(.tone-0) { fill: var(--tone-0); }
+.portrait-svg :deep(.tone-1),
+.id-avatar :deep(.tone-1) { fill: var(--tone-1); }
+.portrait-svg :deep(.tone-2),
+.id-avatar :deep(.tone-2) { fill: var(--tone-2); }
+.portrait-svg :deep(.tone-3),
+.id-avatar :deep(.tone-3) { fill: var(--tone-3); }
+.portrait-svg :deep(.tone-4),
+.id-avatar :deep(.tone-4) { fill: var(--tone-4); }
+.portrait-svg :deep(.tone-5),
+.id-avatar :deep(.tone-5) { fill: var(--tone-5); }
+
+.hero-id {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.id-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-alt);
+  flex-shrink: 0;
+}
+
+.id-avatar :deep(svg) {
+  width: 100%;
+  height: 100%;
+  transform: scale(1.5) translateY(14%);
+}
+
+.id-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.id-text strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.id-text span {
+  font-size: 14px;
+  color: var(--text-2);
+}
 
 @media (min-width: 900px) {
   .hero {
@@ -153,13 +205,48 @@ onUnmounted(() => stop?.())
   }
 }
 
-@media (max-width: 640px) {
+/* Phones and small tablets: one screen, no tall portrait */
+@media (max-width: 899px) {
   .hero {
-    padding: calc(var(--nav-h) + 40px) 0 72px;
+    padding: calc(var(--nav-h) + 32px) 0 56px;
   }
 
+  .hero-id {
+    display: flex;
+  }
+
+  .hero-kicker,
   .hero-portrait {
-    max-width: 300px;
+    display: none;
+  }
+
+  .hero-title {
+    font-size: clamp(2.75rem, 12.5vw, 4.5rem);
+    margin-bottom: 18px;
+  }
+
+  .hero-lead {
+    margin-bottom: 28px;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-width: 460px;
+  }
+
+  .hero-actions .btn {
+    height: 50px;
+    padding: 0 12px;
+    font-size: 16px;
+  }
+
+  .hero-cv {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 6px;
+    padding: 6px 0;
   }
 }
 </style>

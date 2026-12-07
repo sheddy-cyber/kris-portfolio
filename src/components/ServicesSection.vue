@@ -9,9 +9,29 @@
       </div>
 
       <ul class="service-list">
-        <li v-for="svc in services" :key="svc.id" class="service reveal">
-          <h3 class="svc-title">{{ svc.title }}</h3>
-          <div class="svc-body">
+        <li
+          v-for="(svc, i) in services"
+          :key="svc.id"
+          class="service reveal"
+          :class="{ open: !isPhone || openIdx === i }"
+        >
+          <h3 class="svc-title">
+            <!-- Phones: each service opens and closes like a native list row -->
+            <button
+              v-if="isPhone"
+              type="button"
+              class="svc-toggle"
+              :aria-expanded="openIdx === i"
+              :aria-controls="`svc-${svc.id}`"
+              @click="openIdx = openIdx === i ? -1 : i"
+            >
+              <span class="svc-num">0{{ i + 1 }}</span>
+              <span class="svc-name">{{ svc.title }}</span>
+              <span class="svc-plus" aria-hidden="true"></span>
+            </button>
+            <template v-else>{{ svc.title }}</template>
+          </h3>
+          <div v-show="!isPhone || openIdx === i" :id="`svc-${svc.id}`" class="svc-body">
             <p class="svc-summary">{{ svc.summary }}</p>
             <ul class="svc-points">
               <li v-for="pt in svc.points" :key="pt">{{ pt }}</li>
@@ -30,8 +50,13 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import { services } from '../data/portfolio'
 import { openContact } from '../composables/useContact'
+import { useMedia } from '../composables/useMedia'
+
+const isPhone = useMedia()
+const openIdx = ref(0)
 </script>
 
 <style scoped>
@@ -77,6 +102,97 @@ import { openContact } from '../composables/useContact'
   border-radius: var(--radius-pill);
   background: var(--surface);
   border: 1px solid var(--line-soft);
+}
+
+/* Phones: collapsible rows */
+@media (max-width: 859px) {
+  .service {
+    gap: 0;
+    padding: 0;
+  }
+
+  .svc-title {
+    font-size: 19px;
+    letter-spacing: -0.02em;
+  }
+
+  .svc-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .svc-num {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .svc-name {
+    flex: 1;
+  }
+
+  .svc-plus {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+  }
+
+  .svc-plus::before,
+  .svc-plus::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 11px;
+    height: 1.6px;
+    margin: -0.8px 0 0 -5.5px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .svc-plus::after {
+    transform: rotate(90deg);
+  }
+
+  .service.open .svc-plus::after {
+    transform: rotate(0deg);
+  }
+
+  .svc-body {
+    padding: 0 0 24px 33px;
+    animation: svcOpen 0.4s var(--ease-out);
+  }
+
+  .svc-summary {
+    font-size: 16px;
+  }
+
+  .svc-points li {
+    font-size: 13px;
+  }
+
+  @keyframes svcOpen {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
 }
 
 @media (min-width: 860px) {

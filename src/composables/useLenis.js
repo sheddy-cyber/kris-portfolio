@@ -58,12 +58,19 @@ export function getLenis() {
   return lenis
 }
 
-/** Pause page scrolling while overlays are open. */
+/**
+ * Pause page scrolling while overlays are open. Calls are counted, so when one
+ * overlay hands over to another (the menu opening the contact sheet) the page
+ * stays locked until the last one closes.
+ */
+let locks = 0
 export function lockScroll(locked) {
+  locks = Math.max(0, locks + (locked ? 1 : -1))
+  const on = locks > 0
   if (lenis) {
-    locked ? lenis.stop() : lenis.start()
+    on ? lenis.stop() : lenis.start()
   }
-  document.documentElement.style.overflow = locked ? 'hidden' : ''
+  document.documentElement.style.overflow = on ? 'hidden' : ''
 }
 
 export function destroyLenis() {

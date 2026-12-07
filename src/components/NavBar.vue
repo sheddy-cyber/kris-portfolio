@@ -34,7 +34,7 @@
           :href="contactInfo.github"
           target="_blank"
           rel="noopener noreferrer"
-          class="icon-btn"
+          class="icon-btn nav-github"
           aria-label="GitHub profile"
           title="GitHub"
         >
@@ -58,9 +58,24 @@
     </div>
 
     <Transition name="drawer">
-      <nav v-if="menuOpen" id="mobile-menu" class="mobile-menu" aria-label="Mobile">
-        <div class="container">
-          <a v-for="link in links" :key="link.id" :href="`#${link.id}`" @click="menuOpen = false">{{ link.label }}</a>
+      <nav v-if="menuOpen" id="mobile-menu" class="mobile-menu" aria-label="Mobile" data-lenis-prevent>
+        <div class="container menu-inner">
+          <ol class="menu-links">
+            <li v-for="(link, i) in links" :key="link.id" :style="{ '--i': i }">
+              <a :href="`#${link.id}`" :class="{ active: activeId === link.id }" @click="menuOpen = false">
+                <span class="menu-num">0{{ i + 1 }}</span>{{ link.label }}
+              </a>
+            </li>
+          </ol>
+
+          <div class="menu-foot">
+            <button type="button" class="btn btn-primary menu-cta" @click="startContact">Get in touch</button>
+            <div class="menu-row">
+              <a :href="contactInfo.github" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a :href="contactInfo.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a :href="contactInfo.cvUrl" :download="contactInfo.cvName" target="_blank">Download CV</a>
+            </div>
+          </div>
         </div>
       </nav>
     </Transition>
@@ -68,8 +83,10 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { useTheme } from '../composables/useTheme'
+import { openContact } from '../composables/useContact'
+import { lockScroll } from '../composables/useLenis'
 import { contactInfo } from '../data/portfolio'
 
 const { theme, toggleTheme } = useTheme()
@@ -109,12 +126,28 @@ function onScroll() {
   activeId.value = current
 }
 
+function startContact() {
+  menuOpen.value = false
+  openContact()
+}
+
+function onKey(e) {
+  if (e.key === 'Escape') menuOpen.value = false
+}
+
+// The menu covers the page, so the page behind it should not scroll
+watch(menuOpen, (open) => lockScroll(open))
+
 onMounted(() => {
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('keydown', onKey)
 })
 
-onUnmounted(() => window.removeEventListener('scroll', onScroll))
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('keydown', onKey)
+})
 </script>
 
 <style scoped>
@@ -229,28 +262,114 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   right: 0;
   height: calc(100dvh - var(--nav-h));
   background: var(--bg);
-  padding-top: 12px;
+  overflow-y: auto;
 }
 
-.mobile-menu a {
-  display: block;
+.menu-inner {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.menu-links {
+  list-style: none;
+}
+
+.menu-links li {
+  animation: menuIn 0.5s var(--ease-out) both;
+  animation-delay: calc(0.04s + var(--i) * 0.045s);
+}
+
+.menu-links a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
   padding: 14px 0;
-  font-size: 28px;
+  font-size: 34px;
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
   text-decoration: none;
   border-bottom: 1px solid var(--line-soft);
 }
 
+.menu-links a.active {
+  color: var(--accent);
+}
+
+.menu-num {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-foot {
+  margin-top: auto;
+  padding-top: 32px;
+  animation: menuIn 0.5s var(--ease-out) 0.28s both;
+}
+
+.menu-cta {
+  width: 100%;
+  height: 52px;
+  font-size: 16px;
+}
+
+.menu-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.menu-row a {
+  font-size: 15px;
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 8px 0;
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
 .drawer-enter-active,
 .drawer-leave-active {
-  transition: opacity 0.25s ease, transform 0.3s var(--ease-out);
+  transition: opacity 0.25s ease;
 }
 
 .drawer-enter-from,
 .drawer-leave-to {
   opacity: 0;
-  transform: translateY(-8px);
+}
+
+@media (max-width: 819px) {
+  .nav-github {
+    display: none;
+  }
+
+  .icon-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .nav-actions {
+    gap: 0;
+    margin-right: -8px;
+  }
+}
+
+@media (max-width: 639px) {
+  .brand {
+    font-size: 28px;
+  }
 }
 
 @media (min-width: 820px) {

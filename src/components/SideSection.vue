@@ -214,6 +214,29 @@ const pieces = [
   94%, 100% { opacity: 1; }
 }
 
+/* Phones: lead with the board, then the details */
+@media (max-width: 959px) {
+  .side-project {
+    gap: 28px;
+  }
+
+  .board-wrap {
+    order: -1;
+    max-width: 300px;
+    margin-inline: 0;
+  }
+
+  .sp-summary {
+    font-size: 16px;
+  }
+
+  .sp-details div {
+    grid-template-columns: 92px 1fr;
+    gap: 12px;
+    font-size: 14px;
+  }
+}
+
 @media (min-width: 960px) {
   .side-project {
     grid-template-columns: 1.15fr 0.85fr;

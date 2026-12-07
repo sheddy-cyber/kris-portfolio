@@ -10,71 +10,79 @@
       </div>
 
       <div class="work-layout">
-        <!-- Project rows -->
+        <!-- Project rows (desktop) / swipeable card decks (phones and tablets) -->
         <div class="work-list">
-          <template v-for="(project, i) in projects" :key="project.id">
-            <p v-if="i === 0 || projects[i - 1].category !== project.category" class="group-label">
-              {{ project.category === 'client' ? 'Client work' : 'Personal projects' }}
-            </p>
-
-            <article
-              :id="`project-${project.id}`"
-              :ref="(el) => (itemEls[i] = el)"
-              class="work-item"
-              :class="{ active: activeIndex === i }"
-            >
-              <button
-                type="button"
-                class="item-shot"
-                :aria-label="`Open case study for ${project.name}`"
-                @click="$emit('select-project', project)"
-              >
-                <span class="frame">
-                  <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <img
-                    :src="project.thumbnail"
-                    :alt="`${project.name} screenshot`"
-                    :style="project.thumbnailFit && { objectFit: project.thumbnailFit }"
-                    loading="lazy"
-                  />
-                </span>
-              </button>
-
-              <p class="item-meta">
-                <span>{{ project.roleLabel }}</span>
-                <span aria-hidden="true">·</span>
-                <span>{{ project.type === 'mobile' ? 'Mobile app' : 'Website' }}</span>
-                <span aria-hidden="true">·</span>
-                <span>{{ project.year }}</span>
+          <div v-for="group in groups" :key="group.key" class="work-group">
+            <div class="group-head">
+              <p class="group-label">
+                {{ group.label }}
+                <span class="group-count">{{ group.items.length }}</span>
               </p>
-              <h3 class="item-title">
-                <button type="button" @click="$emit('select-project', project)">{{ project.name }}</button>
-              </h3>
-              <p class="item-summary">{{ project.summary }}</p>
+              <SnapDots class="group-dots" :target="trackEls[group.key]" :count="group.items.length" />
+            </div>
 
-              <div class="item-tech" aria-label="Built with">
-                <TechIcon v-for="icon in project.techIcons" :key="icon" :iconKey="icon" size="sm" />
-              </div>
-
-              <div class="item-actions">
-                <button type="button" class="btn btn-dark btn-sm" @click="$emit('select-project', project)">
-                  Read case study
-                </button>
-                <a
-                  v-if="project.liveUrl"
-                  :href="project.liveUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-link"
+            <div class="work-track snap-track" :ref="(el) => (trackEls[group.key] = el)">
+              <article
+                v-for="project in group.items"
+                :id="`project-${project.id}`"
+                :key="project.id"
+                :ref="(el) => (itemEls[project.index] = el)"
+                class="work-item"
+                :class="{ active: activeIndex === project.index }"
+              >
+                <button
+                  type="button"
+                  class="item-shot"
+                  :aria-label="`Open case study for ${project.name}`"
+                  @click="$emit('select-project', project)"
                 >
-                  {{ project.type === 'mobile' ? 'See the app' : 'Visit site' }}
-                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
-                    <path d="M5 11L11 5M11 5H6M11 5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </a>
-              </div>
-            </article>
-          </template>
+                  <span class="frame">
+                    <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <img
+                      :src="project.thumbnail"
+                      :alt="`${project.name} screenshot`"
+                      :style="project.thumbnailFit && { objectFit: project.thumbnailFit }"
+                      loading="lazy"
+                    />
+                  </span>
+                </button>
+
+                <p class="item-meta">
+                  <span>{{ project.roleLabel }}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{{ project.type === 'mobile' ? 'Mobile app' : 'Website' }}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{{ project.year }}</span>
+                </p>
+                <h3 class="item-title">
+                  <button type="button" @click="$emit('select-project', project)">{{ project.name }}</button>
+                </h3>
+                <p class="item-summary">{{ project.summary }}</p>
+
+                <div class="item-tech" aria-label="Built with">
+                  <TechIcon v-for="icon in project.techIcons" :key="icon" :iconKey="icon" size="sm" />
+                </div>
+
+                <div class="item-actions">
+                  <button type="button" class="btn btn-dark btn-sm" @click="$emit('select-project', project)">
+                    Read case study
+                  </button>
+                  <a
+                    v-if="project.liveUrl"
+                    :href="project.liveUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link"
+                  >
+                    {{ project.type === 'mobile' ? 'See the app' : 'Visit site' }}
+                    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+                      <path d="M5 11L11 5M11 5H6M11 5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
 
         <!-- Pinned preview (desktop only; rows carry their own image on smaller screens) -->
@@ -119,15 +127,24 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import { projects, clientProjects, personalProjects } from '../data/projects'
 import { scrollToTarget } from '../composables/useLenis'
 import TechIcon from './TechIcon.vue'
+import SnapDots from './SnapDots.vue'
 
 defineEmits(['select-project'])
 
 const activeIndex = ref(0)
 const itemEls = ref([])
+const trackEls = reactive({})
+
+// Keep each project's position in the full list for the pinned desktop preview
+const indexed = projects.map((p, index) => ({ ...p, index }))
+const groups = [
+  { key: 'client', label: 'Client work', items: indexed.filter((p) => p.category === 'client') },
+  { key: 'personal', label: 'Personal projects', items: indexed.filter((p) => p.category === 'personal') },
+]
 
 function prettyUrl(url = '') {
   return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
@@ -179,29 +196,67 @@ onUnmounted(() => {
 <style scoped>
 .work-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.work-list {
+  min-width: 0;
+}
+
+.group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
 }
 
 .group-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 14px;
   font-weight: 600;
   color: var(--text-2);
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
 }
 
-.group-label:not(:first-child) {
-  margin-top: 64px;
+.group-count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: var(--surface-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Rows ---------- */
+.work-group + .work-group {
+  margin-top: 40px;
+}
+
+/* ---------- Phones and tablets: swipeable cards ---------- */
 .work-item {
-  padding: 32px 0 48px;
-  border-bottom: 1px solid var(--line-soft);
+  --pad: 18px;
+  width: min(calc(100vw - 2 * var(--gutter) - 28px), 420px);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 18px;
+  border-radius: 20px;
+  border: 1px solid var(--line-soft);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
 }
 
-.work-item:last-child {
-  border-bottom: none;
+.item-meta,
+.item-title,
+.item-summary,
+.item-tech,
+.item-actions {
+  padding-inline: var(--pad);
 }
 
 .item-shot {
@@ -211,19 +266,18 @@ onUnmounted(() => {
   border: none;
   background: none;
   cursor: pointer;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .frame {
   display: block;
-  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid var(--line);
   background: var(--surface-2);
+  border-bottom: 1px solid var(--line-soft);
 }
 
 .frame-bar {
-  display: flex;
+  display: none;
   gap: 5px;
   padding: 8px 10px;
   border-bottom: 1px solid var(--line-soft);
@@ -247,19 +301,19 @@ onUnmounted(() => {
 .item-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  font-size: 14px;
+  gap: 4px 6px;
+  font-size: 13px;
   color: var(--text-2);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .item-title {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: 24px;
   font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-  margin-bottom: 12px;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 8px;
 }
 
 .item-title button {
@@ -278,25 +332,36 @@ onUnmounted(() => {
 }
 
 .item-summary {
-  font-size: 17px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--text-2);
-  max-width: 48ch;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .item-tech {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 6px;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+  mask-image: linear-gradient(to right, #000 82%, transparent);
 }
 
 .item-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.item-actions .btn {
+  height: 42px;
 }
 
 .work-stage {
@@ -310,15 +375,78 @@ onUnmounted(() => {
     gap: 64px;
   }
 
+  .work-track {
+    display: block;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+
+  .group-head {
+    margin-bottom: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .group-dots {
+    display: none;
+  }
+
+  .work-group + .work-group {
+    margin-top: 24px;
+  }
+
   .work-item {
+    --pad: 0;
+    width: auto;
     min-height: 62vh;
-    display: flex;
-    flex-direction: column;
     justify-content: center;
     padding: 48px 0;
-    border-bottom: none;
+    border: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
     opacity: 0.3;
     transition: opacity 0.5s ease;
+  }
+
+  .item-meta {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .item-title {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .item-summary {
+    font-size: 17px;
+    line-height: 1.55;
+    max-width: 48ch;
+    margin-bottom: 20px;
+    display: block;
+    overflow: visible;
+  }
+
+  .item-tech {
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .item-actions {
+    gap: 20px;
+    margin-top: 0;
+  }
+
+  .item-actions .btn {
+    height: 38px;
   }
 
   .work-item.active,
@@ -329,10 +457,6 @@ onUnmounted(() => {
 
   .item-shot {
     display: none;
-  }
-
-  .group-label:not(:first-child) {
-    margin-top: 24px;
   }
 
   .work-stage {
