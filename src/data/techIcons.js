@@ -396,7 +396,7 @@ export const TECH_ICONS = {
  */
 export function resolveTechIconKey(rawLabel) {
   const s = rawLabel.toLowerCase()
-  if (s.includes('hook form')) return null
+  if (s.includes('hook form') || s.includes('lucide')) return null
   if (s.includes('react native')) return 'react-native'
   if (s.includes('react')) return 'react'
   if (s.includes('next')) return 'nextjs'
@@ -425,7 +425,7 @@ export function resolveTechIconKey(rawLabel) {
   if (s.includes('nodemailer')) return 'nodemailer'
   if (s.includes('netlify')) return 'netlify'
   if (s.includes('whatsapp')) return 'whatsapp'
-  if (s.includes('google')) return 'google'
+  if (s.includes('google') && (s.includes('oauth') || s.includes('sign'))) return 'google'
   if (s.includes('pwa') || s.includes('service worker')) return 'pwa'
   if (s.includes('bash')) return 'bash'
   if (s.includes('figma')) return 'figma'
