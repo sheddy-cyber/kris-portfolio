@@ -172,8 +172,8 @@ export const contactInfo = {
   linkedinHandle: 'linkedin.com/in/krisshedrach',
   twitter: 'https://twitter.com/krisshedrach',
   twitterHandle: '@krisshedrach',
-  cvUrl: '/Idike Shedrach - Full Stack Dev.pdf',
-  cvName: 'Idike Shedrach - Full Stack Dev.pdf',
+  cvUrl: '/Kris Software Developer CV.pdf',
+  cvName: 'Kris Software Developer CV.pdf',
   location: 'Lagos, Nigeria',
   timezone: 'West Africa Time (UTC+1)',
   emailjs: {
