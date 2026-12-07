@@ -37,7 +37,7 @@
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                 <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z" />
               </svg>
-              <strong>X</strong>
+              <strong>Twitter/X</strong>
               <span>{{ contactInfo.twitterHandle }}</span>
             </a>
             <button type="button" class="tile-row" @click="copyEmail">
@@ -64,7 +64,7 @@
               <dd><a :href="contactInfo.linkedin" target="_blank" rel="noopener noreferrer">{{ contactInfo.linkedinHandle }}</a></dd>
             </div>
             <div>
-              <dt>X</dt>
+              <dt>Twitter/X</dt>
               <dd><a :href="contactInfo.twitter" target="_blank" rel="noopener noreferrer">{{ contactInfo.twitterHandle }}</a></dd>
             </div>
             <div>
