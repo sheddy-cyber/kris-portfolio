@@ -5,7 +5,7 @@
         <p class="hero-kicker fade" style="--d: 0.05s">Kris Shedrach, Lagos</p>
         <h1 class="hero-title fade" style="--d: 0.12s">Web and mobile developer.</h1>
         <p class="hero-lead fade" style="--d: 0.22s">
-          I build websites for nonprofits, schools, churches and small businesses,
+          I build websites and web apps for businesses and organisations of every kind,
           and I make my own apps for shop owners, students and everyday use.
           I also teach web design at IFIXDIGITAL Academy.
         </p>
