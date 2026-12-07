@@ -13,6 +13,8 @@ export const projects = [
     name: 'RUGAN',
     fullName: 'The Rural Girl Child Advancement Network (RUGAN)',
     thumbnail: '/projects/rugan.webp',
+    // Squeeze the full screenshot into the 16:10 frames instead of cropping it
+    thumbnailFit: 'fill',
     liveUrl: 'https://www.rugan.org/',
     year: '2026',
     summary:

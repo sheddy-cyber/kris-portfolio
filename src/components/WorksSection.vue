@@ -31,7 +31,12 @@
               >
                 <span class="frame">
                   <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <img :src="project.thumbnail" :alt="`${project.name} screenshot`" loading="lazy" />
+                  <img
+                    :src="project.thumbnail"
+                    :alt="`${project.name} screenshot`"
+                    :style="project.thumbnailFit && { objectFit: project.thumbnailFit }"
+                    loading="lazy"
+                  />
                 </span>
               </button>
 
@@ -86,6 +91,7 @@
                   :key="project.id"
                   :src="project.thumbnail"
                   alt=""
+                  :style="project.thumbnailFit && { objectFit: project.thumbnailFit }"
                   :class="i < activeIndex ? 'above' : i > activeIndex ? 'below' : 'current'"
                 />
               </span>
