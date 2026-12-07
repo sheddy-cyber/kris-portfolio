@@ -175,8 +175,7 @@ onUnmounted(() => stop?.())
 .id-avatar :deep(svg) {
   width: 100%;
   height: 100%;
-  /* scaleX(-1) mirrors the portrait */
-  transform: scale(-1.5, 1.5) translateY(14%);
+  transform: scale(1.5) translateY(14%);
 }
 
 .id-text {
