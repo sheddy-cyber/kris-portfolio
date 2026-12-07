@@ -131,7 +131,7 @@ export const projects = [
     name: 'Kyrios Family Church',
     fullName: 'Kyrios Family Church',
     thumbnail: '/projects/kyrios.png',
-    liveUrl: 'https://krisshedrachportfolio.netlify.app',
+    liveUrl: 'https://kyrioschurch.netlify.app/',
     githubUrl: 'https://github.com/sheddy-cyber/kyrios-family-church',
     year: '2026',
     summary:
