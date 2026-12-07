@@ -139,8 +139,9 @@ export const TECH_ICONS = {
     bg: '#f2f2f5',
     bgDark: 'rgba(255, 255, 255, 0.12)',
     svg: `<svg viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="9.5" stroke="#3a3a3c" stroke-width="1.5" fill="#ffffff"/>
-      <path d="M6.8 14.3c0-1.7 1.1-2.8 2.5-2.8 1.5 0 2.4 1.1 2.4 2.7v.3H7.9c.1.9.8 1.4 1.7 1.4.7 0 1.2-.2 1.6-.6M13.3 11.6l3.4 4.6M16.7 11.6l-3.4 4.6" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/>
+      <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#1d1d1f"/>
+      <path d="M6.2 12.3h5.4a2.7 2.7 0 1 0-.75 2.05" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M13.6 9.7l4.3 5.4M17.9 9.7l-4.3 5.4" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
     </svg>`,
   },
   python: {
@@ -369,6 +370,45 @@ export const TECH_ICONS = {
       <path d="M9 9.5a2.5 2.5 0 000 5h3v-5H9z" fill="#a259ff"/>
       <circle cx="14.5" cy="12" r="2.5" fill="#1abcfe"/>
       <path d="M9 14.5a2.5 2.5 0 102.5 2.5v-2.5H9z" fill="#0acf83"/>
+    </svg>`,
+  },
+  photoshop: {
+    label: 'Photoshop',
+    bg: '#eaf4fc',
+    bgDark: 'rgba(49, 168, 255, 0.18)',
+    svg: `<svg viewBox="0 0 24 24" fill="none">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#001e36"/>
+      <path d="M7 16.5V7.6h2.6a2.6 2.6 0 0 1 0 5.2H7" stroke="#31a8ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17.2 11.2c-.4-.5-1-.8-1.7-.8-.9 0-1.5.5-1.5 1.1 0 1.6 3.4 1 3.4 3.1 0 .8-.7 1.4-1.8 1.4-.8 0-1.5-.3-1.9-.9" stroke="#31a8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+  },
+  coreldraw: {
+    label: 'CorelDRAW',
+    bg: '#edf8ee',
+    bgDark: 'rgba(68, 181, 73, 0.18)',
+    svg: `<svg viewBox="0 0 24 24" fill="none">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#2f9e44"/>
+      <path d="M15.6 8.4a5 5 0 1 0 0 7.2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M15.2 12l2.6-2.6 1.2 1.2-2.6 2.6-1.6.4.4-1.6z" fill="#ffffff"/>
+    </svg>`,
+  },
+  scratch: {
+    label: 'Scratch',
+    bg: '#fff6e5',
+    bgDark: 'rgba(255, 171, 25, 0.18)',
+    svg: `<svg viewBox="0 0 24 24" fill="none">
+      <path d="M4 8.2c0-.9.7-1.6 1.6-1.6h2.6l1 1.2h3.2l1-1.2h5c.9 0 1.6.7 1.6 1.6v3.3c0 .9-.7 1.6-1.6 1.6h-5l-1 1.2H9.2l-1-1.2H5.6c-.9 0-1.6-.7-1.6-1.6V8.2z" fill="#ffab19"/>
+      <path d="M4 14.4c0-.6.5-1.1 1.1-1.1h2.9l1 1.2h3.2l1-1.2h5.7c.6 0 1.1.5 1.1 1.1v2.8c0 .9-.7 1.6-1.6 1.6h-5l-1 1.2H9.2l-1-1.2H5.6c-.9 0-1.6-.7-1.6-1.6v-2.8z" fill="#855cd6"/>
+    </svg>`,
+  },
+  sql: {
+    label: 'SQL',
+    bg: '#eef4ff',
+    bgDark: 'rgba(65, 105, 225, 0.2)',
+    svg: `<svg viewBox="0 0 24 24" fill="none">
+      <ellipse cx="12" cy="6.5" rx="6.5" ry="2.5" fill="#4169e1"/>
+      <path d="M5.5 6.5v11c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-11" stroke="#4169e1" stroke-width="1.6"/>
+      <path d="M5.5 10.2c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5M5.5 13.9c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5" stroke="#4169e1" stroke-width="1.4"/>
     </svg>`,
   },
   media: {
