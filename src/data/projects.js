@@ -356,6 +356,8 @@ export const projects = [
     name: 'The Watchtower News',
     fullName: 'The Watchtower News',
     thumbnail: '/projects/watchtower.png',
+    // Squeeze the full screenshot into the 16:10 frames instead of cropping it
+    thumbnailFit: 'fill',
     liveUrl: 'https://thewatchtowernews.vercel.app/',
     githubUrl: 'https://github.com/sheddy-cyber/The-Watchtower-News',
     year: '2026',
