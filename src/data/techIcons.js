@@ -418,7 +418,7 @@ export const TECH_ICONS = {
  */
 export function resolveTechIconKey(rawLabel) {
   const s = rawLabel.toLowerCase()
-  if (s.includes('hook form') || s.includes('lucide')) return null
+  if (s.includes('hook form') || s.includes('lucide') || s.includes('helmet')) return null
   if (s.includes('react native')) return 'react-native'
   if (s.includes('react')) return 'react'
   if (s.includes('next')) return 'nextjs'
