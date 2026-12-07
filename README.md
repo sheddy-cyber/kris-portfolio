@@ -35,3 +35,7 @@ npm run dev
 ```bash
 npm run build
 ```
+
+## Hosting
+
+The site is hosted on Vercel (project `kris-portfolio`), connected to this GitHub repo, so every push to `main` deploys to production. The EmailJS keys are set as Vercel environment variables (`VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`). `vercel.json` redirects `www.krisshedrach.dev` to `krisshedrach.dev`.
