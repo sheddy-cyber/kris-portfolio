@@ -3,7 +3,7 @@ export const services = [
     id: 'websites',
     title: 'Websites and web apps',
     summary:
-      'Websites for nonprofits, schools, churches and small businesses, plus custom web tools when a plain website is not enough. Built to load quickly on mobile data and to be easy to read on any screen.',
+      'Websites for businesses and organisations of every kind, plus custom web tools when a plain website is not enough. Built to load quickly on mobile data and to be easy to read on any screen.',
     points: ['Organisation and business websites', 'Member portals and booking tools', 'SEO basics set up from day one'],
     optionValue: 'Websites & Web Apps',
   },
