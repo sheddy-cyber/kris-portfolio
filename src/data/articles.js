@@ -43,6 +43,17 @@ export const PLATFORMS = {
 
 export const articles = [
   {
+    id: 'terminal-cli-shell',
+    title: "The Terminal, the CLI, and the Shell - What's the Difference?",
+    platform: 'Dev.to',
+    url: 'https://dev.to/krisshedrach/the-terminal-the-cli-and-the-shell-whats-the-difference-5am',
+    date: 'Dec 2026',
+    readTime: '8 min read',
+    tags: ['CLI', 'Terminal', 'Shell', 'PowerShell', 'Beginners'],
+    summary:
+      'Three terms developers often treat as one: the terminal is the window, the shell reads your commands, and a CLI is a text-based way to use a program. With PowerShell examples, it also covers interactive sessions like Python and SSH, how PATH lets the shell find programs, and what Get-Command shows about the commands you run.',
+  },
+  {
     id: 'android-social-video-downloader',
     title: 'Building an Android Social-Media-Video-Downloader App Was Much Harder Than I Expected',
     platform: 'Dev.to',
