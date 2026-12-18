@@ -257,7 +257,7 @@ export const projects = [
     thumbnail: '/projects/record-am.webp',
     // Squeeze the full screenshot into the 16:10 frames instead of cropping it
     thumbnailFit: 'fill',
-    liveUrl: 'https://record-am.vercel.app/',
+    liveUrl: 'https://recordam.app/',
     year: '2026',
     summary:
       'A record book and point-of-sale app for Nigerian shops. Sell, track stock, know who owes you and close the day with the right cash, even with no network.',
